@@ -1,0 +1,781 @@
+{
+  "schemaVersion": "1.0.0",
+  "language": "cs",
+  "origin": "original-textbook-aligned-activities",
+  "topicLabels": {
+    "podzim": "Podzim",
+    "sklizen": "Sklizeň, ovoce a zelenina",
+    "zvirata": "Ptáci a savci",
+    "les": "Les",
+    "stromy": "Stromy a typy lesa",
+    "rostliny": "Keře a plody",
+    "houby": "Houby",
+    "zima": "Živočichové v zimě"
+  },
+  "activities": [
+    {
+      "id": "podzim-barvy",
+      "title": "Barvy pod nohama",
+      "kind": "walk",
+      "topic": "podzim",
+      "sourcePages": [
+        16,
+        17
+      ],
+      "seasons": [
+        "podzim"
+      ],
+      "prompt": "Najdi očima dva spadlé listy různých barev. Jaké barvy vidíš?",
+      "hint": "Podívej se na zem pod nejbližším listnatým stromem.",
+      "answer": "Třeba žlutý a hnědý. Listy mnoha stromů na podzim mění barvu a padají.",
+      "fallback": "Nejsou tu listy? Vzpomeňte si, jak vypadá stejný strom v létě a v zimě."
+    },
+    {
+      "id": "rovnodennost",
+      "title": "Stejně dlouhý den a noc",
+      "kind": "quiz",
+      "topic": "podzim",
+      "sourcePages": [
+        17
+      ],
+      "seasons": [
+        "podzim"
+      ],
+      "prompt": "Co znamená podzimní rovnodennost?",
+      "hint": "V názvu slyšíš slovo rovno.",
+      "answer": "Den a noc trvají přibližně stejně dlouho. Nejkratší den patří až k zimnímu slunovratu.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Den a noc jsou přibližně stejně dlouhé."
+        },
+        {
+          "id": "opt-2",
+          "text": "Noc vůbec nepřijde."
+        },
+        {
+          "id": "opt-3",
+          "text": "Den je nejkratší v roce."
+        }
+      ],
+      "correctOptionId": "opt-1"
+    },
+    {
+      "id": "sklizen-sad",
+      "title": "Ze sadu nebo ze záhonu?",
+      "kind": "talk",
+      "topic": "podzim",
+      "sourcePages": [
+        16,
+        17,
+        18
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Představ si jablko a mrkev. Kde bys je hledal při sklizni?",
+      "hint": "Jedno roste na větvi. U druhého vytahujeme část z půdy.",
+      "answer": "Jablko v sadu na stromě, mrkev na záhonu v půdě."
+    },
+    {
+      "id": "ovoce-ker",
+      "title": "Strom, nebo keř?",
+      "kind": "quiz",
+      "topic": "sklizen",
+      "sourcePages": [
+        18
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Které z těchto plodů rostou na keři?",
+      "hint": "Malé kuličky visí pohromadě jako maličký hrozen.",
+      "answer": "Rybíz roste na keři. Meruňka a višeň rostou na stromech.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Meruňka"
+        },
+        {
+          "id": "opt-2",
+          "text": "Rybíz"
+        },
+        {
+          "id": "opt-3",
+          "text": "Višeň"
+        }
+      ],
+      "correctOptionId": "opt-2"
+    },
+    {
+      "id": "ovoce-uvnitr",
+      "title": "Co je schované uvnitř?",
+      "kind": "talk",
+      "topic": "sklizen",
+      "sourcePages": [
+        18
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Které ovoce má pecku a které jadérka: švestka, nebo jablko?",
+      "hint": "U švestky bývá uvnitř jedna velká tvrdá věc.",
+      "answer": "Švestka má pecku, jablko má jadérka."
+    },
+    {
+      "id": "zelenina-casti",
+      "title": "Co jíme z mrkve?",
+      "kind": "quiz",
+      "topic": "sklizen",
+      "sourcePages": [
+        19
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Kterou část mrkve běžně jíme?",
+      "hint": "Ve škole patří mrkev do kořenové zeleniny.",
+      "answer": "Jíme hlavně kořen. Z rajčete naopak běžně jíme plod.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "List"
+        },
+        {
+          "id": "opt-2",
+          "text": "Květ"
+        },
+        {
+          "id": "opt-3",
+          "text": "Kořen"
+        }
+      ],
+      "correctOptionId": "opt-3"
+    },
+    {
+      "id": "zelenina-list",
+      "title": "List na talíři",
+      "kind": "talk",
+      "topic": "sklizen",
+      "sourcePages": [
+        19
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "U které zeleniny jíme hlavně listy: u cibule, mrkve, nebo hlávkového salátu?",
+      "hint": "Vzpomeň si, co se trhá do misky při přípravě salátu.",
+      "answer": "U hlávkového salátu. Listy jíme také u špenátu."
+    },
+    {
+      "id": "ptaci-ticho",
+      "title": "Tichá půlminuta",
+      "kind": "walk",
+      "topic": "zvirata",
+      "sourcePages": [
+        20,
+        21
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Na chvilku ztichněte. Slyšíš ptáka, vítr, nebo jiný zvuk?",
+      "hint": "Stačí poznat, odkud zvuk přichází. Nemusíš poznat druh ptáka.",
+      "answer": "Každý popíše jeden zvuk nebo řekne, že bylo ticho.",
+      "fallback": "Je ticho? Vzpomeň si na ptáka, kterého znáš z parku nebo od domu."
+    },
+    {
+      "id": "ptaci-tah",
+      "title": "Kdo se stěhuje?",
+      "kind": "quiz",
+      "topic": "zvirata",
+      "sourcePages": [
+        20
+      ],
+      "seasons": [
+        "podzim",
+        "zima"
+      ],
+      "prompt": "Kdo je v učebnici příkladem stěhovavého ptáka?",
+      "hint": "Hledej ptáka, který v letu chytá hmyz a má nápadně vykrojený ocas.",
+      "answer": "Vlaštovka odlétá. V zimě u nás najde méně létajícího hmyzu.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Vrabec"
+        },
+        {
+          "id": "opt-2",
+          "text": "Sýkora"
+        },
+        {
+          "id": "opt-3",
+          "text": "Vlaštovka"
+        }
+      ],
+      "correctOptionId": "opt-3"
+    },
+    {
+      "id": "les-vrstvy",
+      "title": "Les od země ke korunám",
+      "kind": "walk",
+      "topic": "les",
+      "sourcePages": [
+        21
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Ukaž něco u země, něco ve výšce očí a něco vysoko. Co jsi našel?",
+      "hint": "Můžeš hledat list u země, keř a korunu stromu.",
+      "answer": "Příklady: spadlý list, větev keře a koruna. V lese žijí různé organismy na různých místech.",
+      "fallback": "Je výhled zakrytý? Řekni, kam bys v kresleném lese umístil veverku, kapraď a mraveniště."
+    },
+    {
+      "id": "dub-buk",
+      "title": "Komu patří žalud?",
+      "kind": "quiz",
+      "topic": "stromy",
+      "sourcePages": [
+        22
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Na kterém stromě rostou žaludy?",
+      "hint": "Na buku najdeš jiný plod, bukvici.",
+      "answer": "Žalud je plod dubu. Buk má bukvice.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Dub"
+        },
+        {
+          "id": "opt-2",
+          "text": "Buk"
+        },
+        {
+          "id": "opt-3",
+          "text": "Bříza"
+        }
+      ],
+      "correctOptionId": "opt-1"
+    },
+    {
+      "id": "briza",
+      "title": "Bílý kmen",
+      "kind": "walk",
+      "topic": "stromy",
+      "sourcePages": [
+        22
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Rozhlédni se z cesty. Vidíš strom s nápadně bílou kůrou?",
+      "hint": "Hledej světlý kmen s tmavšími skvrnami.",
+      "answer": "Bříza je známá bílou kůrou. Pokud si nejsi jistý, stačí říct, čeho sis všiml.",
+      "fallback": "Bříza tu není? Porovnej barvu dvou jiných kmenů, nebo si je představ."
+    },
+    {
+      "id": "jehlice-opad",
+      "title": "Jehličnan, který opadá",
+      "kind": "quiz",
+      "topic": "stromy",
+      "sourcePages": [
+        23
+      ],
+      "seasons": [
+        "podzim",
+        "zima"
+      ],
+      "prompt": "Který z těchto stromů na podzim shodí jehlice najednou?",
+      "hint": "Je to jehličnan s drobnými šiškami.",
+      "answer": "Modřín. Má jehlice, ale v zimě může mít větve holé.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Jedle"
+        },
+        {
+          "id": "opt-2",
+          "text": "Modřín"
+        },
+        {
+          "id": "opt-3",
+          "text": "Smrk"
+        }
+      ],
+      "correctOptionId": "opt-2"
+    },
+    {
+      "id": "smrk-jedle",
+      "title": "Šišky nahoru nebo dolů?",
+      "kind": "talk",
+      "topic": "stromy",
+      "sourcePages": [
+        23
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Představ si šišky na větvi. Jaký je rozdíl mezi smrkem a jedlí?",
+      "hint": "Jedna šiška visí jako ozdoba, druhá stojí jako svíčka.",
+      "answer": "Šišky smrku visí dolů. Šišky jedle na větvi stojí vzhůru."
+    },
+    {
+      "id": "les-smes",
+      "title": "Dva druhy stromů v jednom lese",
+      "kind": "walk",
+      "topic": "stromy",
+      "sourcePages": [
+        22,
+        23,
+        24
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Vidíš kolem sebe stromy s listy nebo holými větvemi a také stromy s jehlicemi?",
+      "hint": "Nejprve si všimni dvou různých stromů, pak řekni, čím se liší.",
+      "answer": "Ve smíšeném lese rostou listnaté i jehličnaté stromy. Holé větve samy nestačí k určení, protože i modřín opadává.",
+      "fallback": "Nevidíš oba typy? Představ si les, kde vedle sebe roste buk a smrk."
+    },
+    {
+      "id": "semenacek",
+      "title": "Malý stromek",
+      "kind": "quiz",
+      "topic": "stromy",
+      "sourcePages": [
+        24
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Proč se mladému stromku může říkat semenáček?",
+      "hint": "Zkus v názvu najít slovo semeno.",
+      "answer": "Semenáček vyroste ze semene. Mladé stromky se mohou pěstovat v lesní školce.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Protože roste jen v lese."
+        },
+        {
+          "id": "opt-2",
+          "text": "Protože má vždy šišku."
+        },
+        {
+          "id": "opt-3",
+          "text": "Protože vyrostl ze semene."
+        }
+      ],
+      "correctOptionId": "opt-3"
+    },
+    {
+      "id": "kere-plody",
+      "title": "Který keř má šípky?",
+      "kind": "quiz",
+      "topic": "rostliny",
+      "sourcePages": [
+        25
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Na kterém keři rostou šípky?",
+      "hint": "Jméno keře připomíná jeho plody.",
+      "answer": "Šípky jsou plody růže šípkové. Lesní plody v téhle hře jen pozorujeme.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Růže šípková"
+        },
+        {
+          "id": "opt-2",
+          "text": "Líska"
+        },
+        {
+          "id": "opt-3",
+          "text": "Bez černý"
+        }
+      ],
+      "correctOptionId": "opt-1"
+    },
+    {
+      "id": "kere-stonky",
+      "title": "Kmen, nebo více stonků?",
+      "kind": "walk",
+      "topic": "rostliny",
+      "sourcePages": [
+        25
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Najdi očima keř u cesty. Kde začínají jeho větve nebo stonky?",
+      "hint": "Podívej se od horních větví směrem k zemi.",
+      "answer": "Keř mívá více stonků vyrůstajících od země. Strom mívá jeden hlavní kmen.",
+      "fallback": "Nevidíš keř? Nechte jednoho sourozence udělat rukama tvar koruny a druhého tvar keře."
+    },
+    {
+      "id": "houba-casti",
+      "title": "Viditelná část houby",
+      "kind": "quiz",
+      "topic": "houby",
+      "sourcePages": [
+        26
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Jak se jmenuje část houby, kterou obvykle vidíš nad zemí?",
+      "hint": "Podhoubí bývá ukryté v půdě nebo v jiném podkladu.",
+      "answer": "Je to plodnice. Ukryté síti se říká podhoubí.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Podhoubí"
+        },
+        {
+          "id": "opt-2",
+          "text": "Plodnice"
+        },
+        {
+          "id": "opt-3",
+          "text": "Kořen"
+        }
+      ],
+      "correctOptionId": "opt-2"
+    },
+    {
+      "id": "houba-nechat",
+      "title": "Houba u cesty",
+      "kind": "quiz",
+      "topic": "houby",
+      "sourcePages": [
+        26,
+        27
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "U cesty roste houba, kterou neznáš. Co uděláš?",
+      "hint": "Oči stačí. Houba může zůstat tam, kde roste.",
+      "answer": "Správně: podívám se a nechám ji být. Podle této hry se jedlost hub neurčuje.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Ochutnám malý kousek."
+        },
+        {
+          "id": "opt-2",
+          "text": "Utrhnu ji na zkoušku."
+        },
+        {
+          "id": "opt-3",
+          "text": "Podívám se a nechám ji být."
+        }
+      ],
+      "correctOptionId": "opt-3"
+    },
+    {
+      "id": "savci-mleko",
+      "title": "Co pijí mláďata savců?",
+      "kind": "quiz",
+      "topic": "zvirata",
+      "sourcePages": [
+        28
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Co pije lišče krátce po narození?",
+      "hint": "Stejně jako malé sele pije od mámy.",
+      "answer": "Lišče pije mateřské mléko. To mají mláďata savců společné.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Mateřské mléko"
+        },
+        {
+          "id": "opt-2",
+          "text": "Šťávu ze žaludů"
+        },
+        {
+          "id": "opt-3",
+          "text": "Jen vodu z potoka"
+        }
+      ],
+      "correctOptionId": "opt-1"
+    },
+    {
+      "id": "savci-ptaci",
+      "title": "Liška a pták",
+      "kind": "talk",
+      "topic": "zvirata",
+      "sourcePages": [
+        20,
+        28
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Co má pták místo čenichu? A co má liška místo peří?",
+      "hint": "Pták tím bere potravu. Liška má na těle chlupy.",
+      "answer": "Pták má zobák, liška srst."
+    },
+    {
+      "id": "savci-mladata",
+      "title": "Čí je sele?",
+      "kind": "quiz",
+      "topic": "zvirata",
+      "sourcePages": [
+        29
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Jakému zvířeti se narodí sele?",
+      "hint": "Má štětiny a v lese hledá třeba žaludy.",
+      "answer": "Prase divoké má mládě zvané sele. Mládě lišky je lišče, mládě srny srnče.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Lišce"
+        },
+        {
+          "id": "opt-2",
+          "text": "Praseti divokému"
+        },
+        {
+          "id": "opt-3",
+          "text": "Srně"
+        }
+      ],
+      "correctOptionId": "opt-2"
+    },
+    {
+      "id": "veverka-rovnovaha",
+      "title": "Veverčí rovnováha",
+      "kind": "talk",
+      "topic": "zvirata",
+      "sourcePages": [
+        29
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Co pomáhá veverce udržet rovnováhu při pohybu po větvích?",
+      "hint": "Je to dlouhá část těla za zády.",
+      "answer": "Ocas. Je dlouhý a huňatý a při skákání pomáhá držet rovnováhu."
+    },
+    {
+      "id": "les-drevo",
+      "title": "Dřevo kolem nás",
+      "kind": "walk",
+      "topic": "les",
+      "sourcePages": [
+        30
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Podívej se, jestli z cesty vidíš pařez, dřevěnou lavičku nebo větev. Co z toho vyrobil člověk?",
+      "hint": "Větev vyrostla sama, lavičku někdo sestavil.",
+      "answer": "Lavičku vyrobil člověk. Dřevo používáme i na nábytek, dveře a papír.",
+      "fallback": "Žádná lavička tu není? Jmenuj jednu věc ze dřeva, kterou máte doma."
+    },
+    {
+      "id": "les-voda",
+      "title": "Kam se poděje déšť?",
+      "kind": "talk",
+      "topic": "les",
+      "sourcePages": [
+        30
+      ],
+      "seasons": [
+        "podzim",
+        "zima",
+        "jaro",
+        "leto"
+      ],
+      "prompt": "Jak pomáhá les, když naprší nebo taje sníh?",
+      "hint": "Voda nemusí všechna hned odtéct. Vzpomeň si na lesní půdu a mech.",
+      "answer": "Les pomáhá vodu zadržovat. Část vody vsákne do půdy; vodu zachytává i mech."
+    },
+    {
+      "id": "zima-zasoby",
+      "title": "Zásoby na zimu",
+      "kind": "talk",
+      "topic": "zima",
+      "sourcePages": [
+        31,
+        29
+      ],
+      "seasons": [
+        "podzim",
+        "zima"
+      ],
+      "prompt": "Které zvíře v zimě využívá zásoby, které si předem schovalo? Co může schovávat?",
+      "hint": "Skáče po větvích a má huňatý ocas.",
+      "answer": "Veverka. Do zásoby si může ukládat například ořechy nebo semena."
+    },
+    {
+      "id": "zima-spanek",
+      "title": "Kdo v zimě spí?",
+      "kind": "quiz",
+      "topic": "zima",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "seasons": [
+        "podzim",
+        "zima"
+      ],
+      "prompt": "Který z těchto živočichů přečkává zimu zimním spánkem?",
+      "hint": "Může se schovat pod listí a při vyrušení se schoulí do klubíčka.",
+      "answer": "Ježek. Také netopýr je učebnicový příklad. Liška a zajíc mohou být venku i v zimě.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Zajíc"
+        },
+        {
+          "id": "opt-2",
+          "text": "Liška"
+        },
+        {
+          "id": "opt-3",
+          "text": "Ježek"
+        }
+      ],
+      "correctOptionId": "opt-3"
+    },
+    {
+      "id": "zima-krmitko",
+      "title": "Krmítko a krmelec",
+      "kind": "quiz",
+      "topic": "zima",
+      "sourcePages": [
+        32,
+        20
+      ],
+      "seasons": [
+        "podzim",
+        "zima"
+      ],
+      "prompt": "Které místo si spojíš s pozorováním sýkory v zimě?",
+      "hint": "Hledáme místo určené ptákům, ne lesní zvěři.",
+      "answer": "Ptačí krmítko je pro ptáky. Krmelec slouží zvěři. Ke zvířatům se nepřibližujeme a sami je nekrmíme.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Ptačí krmítko"
+        },
+        {
+          "id": "opt-2",
+          "text": "Lesní školku"
+        },
+        {
+          "id": "opt-3",
+          "text": "Krtinec"
+        }
+      ],
+      "correctOptionId": "opt-1"
+    },
+    {
+      "id": "zima-slunovrat",
+      "title": "Nejkratší den",
+      "kind": "quiz",
+      "topic": "zima",
+      "sourcePages": [
+        32
+      ],
+      "seasons": [
+        "zima"
+      ],
+      "prompt": "Co platí o dni zimního slunovratu?",
+      "hint": "V prosinci se brzy stmívá.",
+      "answer": "Je to nejkratší den a nejdelší noc roku. V Česku bývá kolem 21. prosince.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Den je nejdelší v roce."
+        },
+        {
+          "id": "opt-2",
+          "text": "Den je nejkratší v roce."
+        },
+        {
+          "id": "opt-3",
+          "text": "Den i noc jsou stejně dlouhé."
+        }
+      ],
+      "correctOptionId": "opt-2"
+    }
+  ]
+}

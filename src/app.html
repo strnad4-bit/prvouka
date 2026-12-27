@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Lesní prvouka</title>
+<meta name="description" content="Procvičování prvouky pro 2. třídu doma i na procházce v lese. Funguje bez signálu.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10241a">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Prvouka">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+/* Barvy vycházejí z turistických značek: červená, modrá, zelená, žlutá na bílé. */
+:root{
+  --ink:#10241a; --muted:#44574c; --white:#fff; --ground:#f1f7f9; --wood:#7b5533; --wood-d:#5b3c22;
+  --red:#c4122f; --blue:#00589f; --green:#00703a; --yellow:#f6c500;
+  --ok:#dcf0e2; --no:#ffe6cf; --tint:#e6eeea;
+  --c:var(--ink); --on:#fff;
+  --round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+}
+body[data-season=podzim]{--ground:#fbf3e1}
+body[data-season=jaro]{--ground:#f0f7e6}
+body[data-season=leto]{--ground:#eaf5e4}
+[data-sec=walk]{--c:var(--red)} [data-sec=home]{--c:var(--blue)} [data-sec=herb]{--c:var(--green)}
+[data-sec=review]{--c:var(--yellow);--on:var(--ink)} [data-sec=parent]{--c:var(--ink)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.25rem/1.45 var(--round);overflow-wrap:break-word}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1,h2,h3,p,ul,ol{margin:0} ul,ol{padding:0;list-style:none}
+h1:focus{outline:none}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:6px}
+svg{display:block}
+#app{max-width:35rem;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* --- turistická značka --- */
+.mark{flex:none;width:36px;height:36px;border:2px solid var(--ink);background:linear-gradient(var(--white) 0 32%,var(--c) 32% 68%,var(--white) 68%)}
+.mark.todo{background:transparent;border-style:dashed;opacity:.55}
+.mark.now{outline:3px solid var(--ink);outline-offset:2px}
+
+/* --- domů: rozcestník --- */
+.hero{position:relative;height:min(38vh,320px);min-height:220px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:relative;padding:calc(env(safe-area-inset-top) + 20px) 20px 0;font-size:2.35rem;line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.hero p{position:relative;padding:6px 20px 0;font-weight:600}
+.post{position:relative;margin-top:-34px;padding:0 16px 0 16px;flex:1}
+.post::before{content:"";position:absolute;left:37px;top:-26px;bottom:26px;width:22px;background:linear-gradient(90deg,var(--wood-d) 0 5px,var(--wood) 5px);border-radius:7px 7px 0 0}
+.board{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;width:100%;min-height:80px;margin:0 0 14px;padding:12px 48px 12px 14px;background:none;border:0;text-align:left}
+.board::before,.board::after{content:"";position:absolute;z-index:-1;inset:0;clip-path:polygon(0 0,calc(100% - 32px) 0,100% 50%,calc(100% - 32px) 100%,0 100%)}
+.board::before{background:var(--ink)}
+.board::after{inset:2.5px 5px 2.5px 2.5px;background:var(--white)}
+.board i{position:absolute;right:5px;top:2.5px;bottom:2.5px;width:32px;background:var(--c);clip-path:polygon(0 0,100% 50%,0 100%)}
+.board b{display:block;font-size:1.45rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.board small{display:block;font-size:1.125rem;line-height:1.3;color:var(--muted)}
+.board:active{transform:translateX(3px)}
+.foot{padding:6px 16px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between}
+
+/* --- vnitřní stránky --- */
+.top{position:sticky;top:0;z-index:5;background:var(--ground);padding-top:env(safe-area-inset-top)}
+.top>div{display:flex;align-items:center;gap:10px;min-height:60px;padding:4px 12px 4px 8px}
+.top::after{content:"";display:block;height:22px;background:linear-gradient(var(--white) 0 32%,var(--c) 32% 68%,var(--white) 68%);border-block:2px solid var(--ink)}
+.top .name{flex:1;min-width:0;font-weight:750;line-height:1.2}
+.link{min-height:48px;padding:8px 10px;background:none;border:0;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-align:left}
+.icon{flex:none;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;border-radius:50%}
+.icon svg{width:28px;height:28px}
+.steps{flex:1;display:flex;align-items:center;gap:0;min-width:0}
+.steps .mark{width:26px;height:26px}
+.steps .mark+.mark{margin-left:18px;position:relative}
+.steps .mark+.mark::before{content:"";position:absolute;right:calc(100% + 2px);top:50%;width:16px;border-top:3px dotted var(--ink)}
+.count{flex:1;font-weight:700}
+main{flex:1;padding:20px 16px 12px;display:flex;flex-direction:column;gap:18px}
+main>h1:not(.prompt){font-size:2rem;line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+main h2{font-size:1.4rem;line-height:1.2;font-weight:800}
+.lead{color:var(--muted)}
+.bar{position:sticky;bottom:0;z-index:4;padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);background:var(--ground);display:grid;gap:10px;box-shadow:0 -1px 0 #10241a30}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>*{flex:1 1 auto}
+.btn{min-height:60px;padding:10px 18px;border:2.5px solid var(--ink);border-radius:12px;background:var(--c);color:var(--on);font-size:1.35rem;font-weight:800;line-height:1.2;width:100%}
+.btn.alt{background:var(--white);color:var(--ink);font-size:1.125rem;font-weight:700;min-height:52px;padding:8px 12px;width:auto}
+.btn:active{transform:translateY(2px)}
+
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--muted);line-height:1.2}
+.eyebrow .mark{width:28px;height:28px}
+main>h1.eyebrow:not(.prompt){font-size:1.25rem;font-weight:700;letter-spacing:0;line-height:1.2}
+.prompt{font-size:1.75rem;line-height:1.25;font-weight:750;letter-spacing:-.01em;text-wrap:pretty}
+.eyes{font-weight:700;padding:10px 14px;border:2.5px dashed var(--ink);border-radius:12px;background:var(--white)}
+.art{align-self:center;width:min(62vw,240px);background:var(--white);border:2px solid var(--ink);padding:10px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border:2.5px solid var(--ink);border-radius:12px;background:var(--white);font-size:1.3rem;font-weight:650;line-height:1.25;text-align:left}
+.opt[disabled]{cursor:default}
+.opt .st{margin-left:auto;font-size:1.125rem;font-weight:700;white-space:nowrap}
+.opt.right{background:var(--ok);border-width:4px}
+.opt.wrong{background:transparent;border-style:dashed;color:var(--muted)}
+.opt.rest{opacity:.55}
+.note{padding:14px 16px;border-radius:12px;background:var(--tint)}
+.note b{display:block}
+.note.ok{background:var(--ok)} .note.no{background:var(--no)}
+.note.swap{background:var(--white);border:2.5px solid var(--ink)}
+details{border-top:2px solid #10241a26}
+details:last-child{border-bottom:2px solid #10241a26}
+summary{min-height:52px;padding:12px 4px;font-weight:700;cursor:pointer}
+details>div{padding:0 4px 16px;display:grid;gap:12px}
+.words strong{font-weight:850;background:linear-gradient(transparent 62%,#f6c50099 62%)}
+.big{font-size:1.75rem;line-height:1.35;font-weight:550}
+
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.item{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 16px;border:2.5px solid var(--ink);border-radius:12px;background:var(--white);text-align:left}
+.item b{display:block;font-size:1.3rem;line-height:1.2;font-weight:800}
+.item small{display:block;font-size:1.125rem;line-height:1.3;color:var(--muted)}
+.item .num{flex:none;min-width:58px;font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums;color:var(--c)}
+[data-sec=review] .item .num{color:var(--ink)}
+.item .done{margin-left:auto;font-size:1.125rem;font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:50px;padding:8px 16px;border:2.5px solid var(--ink);border-radius:25px;background:var(--white);font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.rules{display:grid;gap:10px}
+.rules li{position:relative;padding-left:30px}
+.rules li::before{content:"";position:absolute;left:2px;top:.45em;width:16px;height:16px;border:2px solid var(--ink);background:linear-gradient(var(--white) 0 32%,var(--c) 32% 68%,var(--white) 68%)}
+
+.hunt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spot{min-height:92px;padding:12px;border:2.5px dashed var(--ink);border-radius:12px;background:var(--white);font-weight:700;line-height:1.25;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.spot span{font-size:1.125rem;color:var(--muted)}
+.spot[aria-pressed=true]{background:var(--ok);border-style:solid;border-width:4px}
+.spot[aria-pressed=true] span{color:var(--ink)}
+
+.word{padding:26px 16px;border:2.5px solid var(--ink);border-radius:12px;background:var(--white);text-align:center;font-size:2.1rem;font-weight:800;line-height:1.15}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.cols>div{display:grid;gap:12px}
+.pair{min-height:72px;padding:10px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--white);font-weight:700;line-height:1.2;text-align:left;width:100%}
+.pair[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.pair.ok{background:var(--ok);border-style:solid;opacity:1}
+.pair .n{display:inline-block;min-width:1.4em;font-weight:850}
+.draw{background:var(--white);border:2.5px solid var(--ink);border-radius:12px;padding:6px}
+.draw svg{width:100%;height:auto;touch-action:manipulation}
+.draw [data-do]{cursor:pointer}
+.draw [data-do]:focus{outline:none}
+.draw [data-do]:focus-visible .shape{stroke:#000;stroke-width:6}
+.draw .hit .shape{stroke:var(--ink);stroke-width:5}
+.sum{display:grid;gap:12px}
+.sum div{padding:12px 16px;border-radius:12px;background:var(--white);border:2px solid var(--ink)}
+
+.herb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.leaf{padding:10px;border:2px solid var(--ink);background:var(--white);text-align:center;font-weight:800;font-size:1.25rem}
+.leaf svg{width:100%;height:auto}
+.leaf.none{border-style:dashed;background:transparent;color:var(--muted);font-weight:600;font-size:1.125rem;display:grid;place-items:center;aspect-ratio:1/1.2}
+.award{align-self:center;width:min(70vw,280px);padding:14px;background:var(--white);border:2.5px solid var(--ink);animation:fall .9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fall{from{transform:translateY(-60px) rotate(-14deg);opacity:0}60%{transform:translateY(4px) rotate(5deg);opacity:1}to{transform:none}}
+dl{margin:0;display:grid;gap:12px} dt{font-weight:800} dd{margin:0}
+.en{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border-bottom:2px solid #10241a1f}
+.en span{flex:1} .en b{flex:1}
+body:not(.cs-voice) .say-cs,body:not(.en-voice) .say-en{display:none}
+@media (max-width:359px){.item{gap:10px;padding:12px}.item .num{min-width:54px}.prompt,.big{font-size:1.55rem}.board b{font-size:1.3rem}.hero h1{font-size:2rem}}
+@media (max-height:480px){.top,.bar{position:static}.top>div{min-height:52px}.top::after{height:14px}main{padding-top:14px;gap:14px}.hero{height:auto;min-height:0;padding-bottom:18px}.hero svg{display:none}.post{margin-top:0}.post::before{top:-8px}.draw svg{max-height:calc(100vh - 28px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<noscript>Aplikace potřebuje zapnutý JavaScript.</noscript>
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const ACTS = D.activities, ACT = new Map(ACTS.map(a => [a.id, a]));
+const LES = D.lessons, GAMES = D.games, HERB = D.herbar;
+const WORDS = D.pages.filter(p => p.english).map(p => ({ ...p.english, page: p.bookPage }));
+const SEASONS = { podzim: 'Podzim', zima: 'Zima', jaro: 'Jaro', leto: 'Léto' };
+const $app = document.getElementById('app'), $live = document.getElementById('live');
+
+/* ---------- pomůcky ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const plain = s => s.replace(/\*\*/g, '');
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plural = (n, one, few, many) => n + ' ' + (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const pages = p => p.length > 1 ? 'strany ' + Math.min(...p) + ' a ' + Math.max(...p) : 'strana ' + p[0];
+function seasonNow() { const d = new Date(), x = (d.getMonth() + 1) * 100 + d.getDate(); return x >= 1221 || x < 320 ? 'zima' : x < 621 ? 'jaro' : x < 923 ? 'leto' : 'podzim'; }
+
+/* ---------- ukládání: jen ID, s náhradou v paměti ---------- */
+const KEY = 'lesni-prvouka.v1';
+const EMPTY = () => ({ review: [], herb: [], read: [], used: [], day: '', hunt: null, run: null });
+let mem = EMPTY(), stored = true;
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (s && typeof s === 'object') {
+    const ids = (a, ok) => Array.isArray(a) ? [...new Set(a)].filter(ok) : [];
+    mem.review = ids(s.review, i => ACT.has(i)); mem.used = ids(s.used, i => ACT.has(i));
+    mem.herb = ids(s.herb, i => HERB.some(h => h.id === i)); mem.read = ids(s.read, i => LES.some(l => l.id === i));
+    mem.day = String(s.day || ''); mem.hunt = s.hunt && s.hunt.day === today() && Array.isArray(s.hunt.seen) ? s.hunt : null;
+    const r = s.run;
+    if (r && r.type === 'cards' && Date.now() - r.at < 6 * 36e5 && Array.isArray(r.ids) && r.ids.length && r.ids.every(i => ACT.has(i)) && r.i >= 0 && r.i < r.ids.length) mem.run = r;
+  }
+} catch (e) { stored = false; }
+if (mem.day !== today()) { mem.day = today(); mem.used = []; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); stored = true; } catch (e) { stored = false; } }
+const inReview = id => mem.review.includes(id);
+function setReview(id, on) { mem.review = mem.review.filter(x => x !== id); if (on) mem.review.push(id); save(); }
+
+/* ---------- hlas (jen když je v telefonu nainstalovaný) ---------- */
+let voices = {};
+function findVoices() {
+  try {
+    const v = speechSynthesis.getVoices().filter(x => x.localService);
+    voices = { cs: v.find(x => /^cs/i.test(x.lang)), en: v.find(x => /^en[-_]GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) };
+    document.body.classList.toggle('cs-voice', !!voices.cs); document.body.classList.toggle('en-voice', !!voices.en);
+  } catch (e) { }
+}
+findVoices(); try { speechSynthesis.addEventListener('voiceschanged', findVoices); } catch (e) { }
+function say(text, lang) { const v = voices[lang]; if (!v) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = .9; speechSynthesis.speak(u); }
+const hush = () => { try { speechSynthesis.cancel(); } catch (e) { } };
+const speaker = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>';
+
+/* ---------- vlastní kresby ---------- */
+let uid = 0;
+const f1 = n => n.toFixed(1), poly = pts => 'M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') + 'Z';
+const WARM = () => ['podzim', 'zima'].includes(seasonNow());
+function leafShape(w, y0 = 84, y1 = 8, n = 110) {
+  const r = [], l = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, y = y0 + (y1 - y0) * t, x = Math.max(0, w(t)); r.push([50 + x, y]); l.unshift([50 - x, y]); }
+  return poly(r.concat(l));
+}
+function veins(list, col, sw = 1.3) { return `<g stroke="${col}" stroke-width="${sw}" fill="none" stroke-linecap="round">${list.map(v => `<path d="M50 ${v[0]}L${50 + v[1]} ${v[0] - v[2]}M50 ${v[0]}L${50 - v[1]} ${v[0] - v[2]}"/>`).join('')}</g>`; }
+function cone(cx, cy, rx, ry, step = 6) {
+  const id = 'c' + (++uid); let s = '', row = 0;
+  for (let y = cy - ry; y < cy + ry + step; y += step * .8, row++)
+    for (let x = cx - rx - step; x < cx + rx + step; x += step) { const q = x + (row % 2 ? step / 2 : 0); s += `M${f1(q)} ${f1(y - step * .5)}q${f1(step / 2)} ${f1(step * 1.1)} ${f1(step)} 0`; }
+  return `<clipPath id="${id}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#a86f3c"/><path d="${s}" clip-path="url(#${id})" fill="none" stroke="#5b3517" stroke-width="1.3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#5b3517" stroke-width="1.5"/>`;
+}
+const needles = (list, col, sw) => `<path d="${list.map(n => `M${f1(n[0])} ${f1(n[1])}L${f1(n[2])} ${f1(n[3])}`).join('')}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+const ART = {
+  dub() { const c = WARM() ? ['#b8692a', '#6f3a12'] : ['#4f9a3c', '#23591c'];
+    const w = t => 34 * Math.pow(Math.sin(Math.PI * Math.pow(t, 1.4)), .6) * (.5 + .5 * Math.pow(Math.abs(Math.sin(Math.PI * (4.45 * t + .1))), .55));
+    return `<path d="${leafShape(w, 86, 7)}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 98V14" stroke="${c[1]}" stroke-width="2.4" stroke-linecap="round"/>${veins([[80, 9, 7], [67, 18, 9], [50, 22, 9], [33, 20, 8]], c[1])}`; },
+  buk() { const c = WARM() ? ['#d08f2f', '#7d4d10'] : ['#5aa23f', '#2a611f'];
+    const w = t => 27 * Math.pow(Math.sin(Math.PI * Math.pow(t, .84)), .92) * (1 + .008 * Math.sin(t * 50));
+    return `<path d="${leafShape(w, 86, 6)}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6"/><path d="M50 98V9" stroke="${c[1]}" stroke-width="2.2" stroke-linecap="round"/>${veins([[79, 14, 9], [70, 20, 12], [61, 22, 13], [52, 22, 13], [43, 19, 12], [34, 14, 10], [25, 8, 7]], c[1], 1.4)}`; },
+  briza() { const c = WARM() ? ['#ecc02c', '#8a6508'] : ['#6bb03f', '#33691b'];
+    const w = t => (t < .24 ? 31 * Math.pow(t / .24, .55) : 31 * Math.pow((1 - t) / .76, 1.12)) + (t > .03 && t < .95 ? 2.6 * (1 - ((t * 13) % 1)) - .6 : 0);
+    return `<path d="${leafShape(w, 78, 6, 240)}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 98V10" stroke="${c[1]}" stroke-width="2" stroke-linecap="round"/>${veins([[72, 22, 9], [61, 22, 13], [50, 17, 13], [39, 11, 11]], c[1])}`; },
+  lipa() { const c = WARM() ? ['#dcb63c', '#7d6108'] : ['#58a043', '#295f20'];
+    return `<path d="M50 77C46 88 26 91 15 77 4 61 12 38 29 27 39 20 46 14 50 4 54 14 61 20 71 27 88 38 96 61 85 77 74 91 54 88 50 77Z" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6"/><path d="M50 99V10" stroke="${c[1]}" stroke-width="2.2" stroke-linecap="round"/>${veins([[76, 27, -4], [74, 31, 12], [60, 27, 17], [44, 17, 14], [31, 9, 9]], c[1], 1.5)}`; },
+  javor() { const c = WARM() ? ['#dd5a22', '#842a07'] : ['#4c9c43', '#1f5a1f'];
+    const h = [[50, 80], [60, 76], [70, 79], [87, 74], [80, 66], [77, 57], [86, 52], [84, 46], [98, 34], [86, 33], [83, 24], [74, 30], [65, 39], [64, 29], [70, 24], [62, 19], [59, 11], [50, 2]];
+    return `<path d="${poly(h.concat(h.slice(0, -1).reverse().map(p => [100 - p[0], p[1]])))}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 99V8" stroke="${c[1]}" stroke-width="2.2" stroke-linecap="round"/>${veins([[78, 32, 5], [78, 40, 40]], c[1], 1.7)}`; },
+  jirovec() { const c = WARM() ? ['#d59a2c', '#79500b'] : ['#4c9a3e', '#22591c'];
+    const one = (a, L) => { const W = L * .185, p = []; for (let i = 0; i <= 30; i++) { const t = i / 30; p.push([W * Math.pow(Math.sin(Math.PI * Math.pow(t, 1.7)), .85), -L * t]); }
+      const q = p.concat(p.map(x => [-x[0], x[1]]).reverse()); return `<g transform="translate(50 64) rotate(${a})"><path d="${poly(q)}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.5"/><path d="M0 0V${-L * .93}" stroke="${c[1]}" stroke-width="1.5"/></g>`; };
+    return `<path d="M50 99V64" stroke="${c[1]}" stroke-width="2.6" stroke-linecap="round"/>${[[-112, 33], [112, 33], [-76, 44], [76, 44], [-38, 53], [38, 53], [0, 58]].map(x => one(...x)).join('')}`; },
+  smrk() { const n = []; for (let i = 0; i <= 34; i++) { const t = i / 34, x = 6 + 88 * t, y = 20 + 9 * t; n.push([x, y, x + 5, y - 10], [x, y, x + 5, y + 10]); }
+    return `<path d="M4 20L95 29" stroke="#6b4423" stroke-width="3.4" stroke-linecap="round"/>${needles(n, '#1f6b3c', 1.9)}<path d="M54 25V36" stroke="#6b4423" stroke-width="3"/>${cone(54, 65, 10.5, 30, 6)}`; },
+  jedle() { const n = []; for (let i = 0; i <= 21; i++) { const x = 7 + 86 * i / 21; n.push([x, 80, x + 3, 67], [x, 80, x + 3, 93]); }
+    return `<path d="M3 80H96" stroke="#7a5a3a" stroke-width="3.2" stroke-linecap="round"/>${needles(n, '#2b7f5a', 2.9)}<path d="M50 80V68" stroke="#6b4423" stroke-width="3.4"/>${cone(50, 38, 10.5, 32, 6)}`; },
+  modrin() { const g = WARM() ? '#c99a1e' : '#7dbb4a', n = [], k = [[16, 74], [32, 63], [66, 42], [82, 32], [48, 53]];
+    k.forEach(([x, y]) => { for (let a = -200; a <= 20; a += 20) { const r = a * Math.PI / 180; n.push([x, y - 2, x + 13 * Math.cos(r), y - 2 + 13 * Math.sin(r)]); } });
+    return `<path d="M4 82L96 23" stroke="#8a6238" stroke-width="3" stroke-linecap="round"/>${needles(n, g, 1.7)}${k.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#6b4423"/>`).join('')}<path d="M57 48L62 60" stroke="#6b4423" stroke-width="2.4"/>${cone(64, 71, 9, 11.5, 5)}`; },
+  borovice() { const n = []; for (let a = -172; a <= -8; a += 9) { const r = a * Math.PI / 180, q = (a + 3.5) * Math.PI / 180, x = 50 + 6 * Math.cos(r), y = 56 + 5 * Math.sin(r); n.push([x, y, x + 45 * Math.cos(r), y + 45 * Math.sin(r)], [x, y, x + 43 * Math.cos(q), y + 43 * Math.sin(q)]); }
+    return `<path d="M50 98V52" stroke="#9a5b2c" stroke-width="5" stroke-linecap="round"/>${needles(n, '#2f7a4a', 1.6)}<path d="M50 74L62 74" stroke="#6b4423" stroke-width="3"/>${cone(72, 76, 15, 16, 8)}`; }
+};
+const art = (k, cls, label) => `<div class="${cls}"><svg viewBox="0 0 100 100" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${ART[k]()}</svg></div>`;
+
+/* krajina na úvodní stránce podle ročního období */
+function scene(se) {
+  const C = { zima: ['#cfe3ee', '#b9d1dc', '#7fa3a4', '#1f5140', '#f1f7f9'], podzim: ['#fbe2b4', '#e9b872', '#b98a4a', '#2c5a35', '#fbf3e1'], jaro: ['#d6eef5', '#bcdcae', '#86b77f', '#1f6b3c', '#f0f7e6'], leto: ['#bfe3f5', '#9ccb8a', '#5f9e62', '#1b5e36', '#eaf5e4'] }[se];
+  const con = (x, b, h, col, snow) => { let s = `<rect x="${x - h * .03}" y="${b - h * .1}" width="${h * .06}" height="${h * .12}" fill="#5b3c22"/>`; for (let k = 0; k < 4; k++) { const top = b - h + k * h * .2, w = h * (.13 + k * .055), y = top + h * .3; s += `<path d="M${f1(x)} ${f1(top)}L${f1(x + w)} ${f1(y)}Q${f1(x)} ${f1(y + h * .05)} ${f1(x - w)} ${f1(y)}Z" fill="${col}"/>`; if (snow) s += `<path d="M${f1(x)} ${f1(top)}L${f1(x + w * .52)} ${f1(top + h * .155)}Q${f1(x + w * .2)} ${f1(top + h * .12)} ${f1(x)} ${f1(top + h * .165)}Q${f1(x - w * .25)} ${f1(top + h * .12)} ${f1(x - w * .52)} ${f1(top + h * .155)}Z" fill="#fff"/>`; } return s; };
+  const limb = (x, y, a, l, w, d) => { const X = x + l * Math.cos(a), Y = y + l * Math.sin(a); let s = `<path d="M${f1(x)} ${f1(y)}L${f1(X)} ${f1(Y)}" stroke-width="${f1(w)}"/>`; if (d) [[-.42, .74], [.36, .78], [-.05, .6]].slice(0, d > 1 ? 3 : 2).forEach(([q, m]) => s += limb(X, Y, a + q, l * m, w * .6, d - 1)); return s; };
+  const crown = { podzim: '#d9782a', jaro: '#93c95a', leto: '#3f8f47' }[se];
+  const tree = (x, b, h) => `<g stroke="#5b4a3a" stroke-linecap="round">${limb(x, b, -Math.PI / 2, h * .34, h * .07, 4)}</g>` + (crown ? `<g fill="${crown}"><circle cx="${x}" cy="${b - h * .78}" r="${h * .24}"/><circle cx="${x - h * .19}" cy="${b - h * .62}" r="${h * .19}"/><circle cx="${x + h * .2}" cy="${b - h * .6}" r="${h * .2}"/></g>` : '');
+  const back = Array.from({ length: 17 }, (_, i) => con(i * 26 - 6, 206 + (i * 7) % 9, 62 + (i * 37) % 34, C[2], false)).join('');
+  const bx = 306, dash = [70, 92, 104, 128, 143, 188, 206].map((y, i) => `<path d="M${bx + (i % 2 ? 0 : 9)} ${y}h${i % 2 ? 10 : 9}l${i % 2 ? -10 : 0} 3z" fill="#1c1c1c"/>`).join('');
+  const birchTop = crown ? `<g fill="${{ podzim: '#ecc02c', jaro: '#a8d66a', leto: '#6bb03f' }[se]}"><circle cx="${bx + 9}" cy="26" r="44"/><circle cx="${bx - 26}" cy="52" r="26"/><circle cx="${bx + 46}" cy="50" r="28"/></g>` : `<g stroke="#4a4038" stroke-width="2" fill="none" stroke-linecap="round"><path d="M${bx + 6} 78Q${bx - 22} 46 ${bx - 44} 60M${bx + 6} 52Q${bx - 14} 24 ${bx - 34} 30M${bx + 13} 66Q${bx + 38} 34 ${bx + 62} 48M${bx + 13} 40Q${bx + 30} 14 ${bx + 48} 20M${bx - 20} 53Q${bx - 30} 62 ${bx - 30} 76M${bx + 36} 41Q${bx + 48} 52 ${bx + 47} 68"/></g>`;
+  const flakes = se === 'zima' ? Array.from({ length: 26 }, (_, i) => `<circle cx="${(i * 67) % 400}" cy="${(i * 43) % 190}" r="${1.4 + (i % 3) * .6}" fill="#fff"/>`).join('') : '';
+  return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="260" fill="${C[0]}"/><path d="M0 170Q90 128 190 160T400 140V260H0Z" fill="${C[1]}"/>${back}<path d="M0 206Q120 190 240 206T400 200V260H0Z" fill="${C[4]}"/>${tree(150, 218, 104)}${con(236, 222, 128, C[3], se === 'zima')}${con(364, 226, 150, C[3], se === 'zima')}${con(196, 226, 84, C[3], se === 'zima')}${birchTop}<path d="M${bx + 3} -8L${bx - 3} 232H${bx + 23}L${bx + 16} -8Z" fill="#fff" stroke="#30302e" stroke-width="1.6"/>${dash}<g stroke="#10241a" stroke-width="1"><rect x="${bx}" y="154" width="20" height="20" fill="#fff"/><rect x="${bx}" y="160.500" width="20" height="7" fill="#c4122f" stroke="none"/></g>${flakes}</svg>`;
+}
+
+/* obrázky k poznávání částí těla */
+const part = (id, name, shape, hit = '') => `<g data-do="part" data-id="${id}" role="button" tabindex="0" aria-label="${name}">${hit}${shape}</g>`;
+const dot = (x, y, r = 24) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="0"/>`;
+const DRAW = {
+  ptak: () => `<svg viewBox="0 0 340 236">
+    <path d="M10 224H330" stroke="#7b5533" stroke-width="7" stroke-linecap="round"/>
+    ${part('ocas', 'ocas', '<path class="shape" d="M112 116L22 84 14 104 100 148Z" fill="#6b4a2e" stroke="#2b1c10" stroke-width="2"/>', '<rect x="2" y="66" width="94" height="76" fill="#fff" fill-opacity="0"/>')}
+    ${part('nohy', 'nohy', '<path class="shape" d="M152 172L146 218M146 218h20M146 218h-12M186 174L190 218M190 218h20M190 218h-12" stroke="#b86b1c" stroke-width="6" stroke-linecap="round" fill="none"/>', '<rect x="122" y="180" width="100" height="50" fill="#fff" fill-opacity="0"/>')}
+    ${part('trup', 'trup', '<path class="shape" d="M94 128C96 88 148 72 204 82 238 90 242 134 216 160 190 186 128 182 104 154 97 146 94 138 94 128Z" fill="#e3c08e" stroke="#2b1c10" stroke-width="2"/>')}
+    ${part('krk', 'krk', '<path class="shape" d="M198 84C206 70 214 62 226 56L268 92C262 112 250 128 232 136 232 112 220 92 198 84Z" fill="#c89458" stroke="#2b1c10" stroke-width="2"/>', '<rect x="236" y="90" width="62" height="58" fill="#fff" fill-opacity="0"/>')}
+    ${part('kridlo', 'křídlo', '<path class="shape" d="M178 104C158 86 124 88 106 108 94 122 86 136 68 150 116 172 164 158 178 104Z" fill="#8a5a33" stroke="#2b1c10" stroke-width="2"/><path d="M94 146Q134 148 160 120M108 136Q138 134 153 113" stroke="#2b1c10" stroke-width="2" fill="none" pointer-events="none"/>')}
+    ${part('hlava', 'hlava', '<circle class="shape" cx="250" cy="60" r="34" fill="#a9713f" stroke="#2b1c10" stroke-width="2"/><circle cx="260" cy="52" r="5" fill="#10241a"/><circle cx="262" cy="50" r="1.600" fill="#fff"/>')}
+    ${part('zobak', 'zobák', '<path class="shape" d="M281 48L314 62 281 74Z" fill="#f0b429" stroke="#2b1c10" stroke-width="2"/>', '<rect x="284" y="36" width="50" height="52" fill="#fff" fill-opacity="0"/>')}</svg>`,
+  liska: () => `<svg viewBox="0 -26 360 276">
+    <path d="M10 238H350" stroke="#7da06a" stroke-width="7" stroke-linecap="round"/>
+    ${part('ocas', 'ocas', '<path class="shape" d="M104 106C74 74 34 86 12 142 44 160 88 156 112 130Z" fill="#d9601f" stroke="#3a1a08" stroke-width="2"/><path d="M38 102C26 112 18 126 12 142 24 149 36 152 48 152 40 136 36 118 38 102Z" fill="#fff" stroke="#3a1a08" stroke-width="2"/>', '<rect x="0" y="70" width="98" height="92" fill="#fff" fill-opacity="0"/>')}
+    ${part('zadni', 'zadní končetiny', '<path class="shape" d="M100 126C96 154 104 170 100 196L98 232H116L124 190 144 152 140 124ZM146 150L136 192 140 232H156L158 190 170 152Z" fill="#c2521a" stroke="#3a1a08" stroke-width="2" stroke-linejoin="round"/><path d="M98.500 214L98 232H116L119 214ZM138.500 214L140 232H156L157 214Z" fill="#2b1c14"/>', '<rect x="78" y="156" width="104" height="82" fill="#fff" fill-opacity="0"/>')}
+    ${part('predni', 'přední končetiny', '<path class="shape" d="M192 146L194 232H211L217 148ZM222 140L226 232H243L247 128Z" fill="#c2521a" stroke="#3a1a08" stroke-width="2" stroke-linejoin="round"/><path d="M193.600 212L194 232H211L212.500 212ZM225 212L226 232H243L243.600 212Z" fill="#2b1c14"/>', '<rect x="188" y="160" width="62" height="74" fill="#fff" fill-opacity="0"/>')}
+    ${part('trup', 'trup', '<path class="shape" d="M98 118C104 92 150 88 206 92 232 94 250 108 250 130 248 152 226 160 196 160 160 162 122 166 104 148 98 140 96 128 98 118Z" fill="#e06a24" stroke="#3a1a08" stroke-width="2"/>')}
+    ${part('krk', 'krk', '<path class="shape" d="M204 93L244 58 282 92C276 116 262 134 246 144 240 118 226 100 204 93Z" fill="#e98246" stroke="#3a1a08" stroke-width="2" stroke-linejoin="round"/>', '<rect x="246" y="92" width="62" height="62" fill="#fff" fill-opacity="0"/>' + dot(212, 72, 20))}
+    ${part('usi', 'uši', '<path class="shape" d="M246 44L242 6 270 32ZM274 32L290 2 298 42Z" fill="#c2521a" stroke="#3a1a08" stroke-width="2" stroke-linejoin="round"/>', '<rect x="226" y="-26" width="86" height="64" fill="#fff" fill-opacity="0"/>')}
+    ${part('hlava', 'hlava', '<path class="shape" d="M240 66C240 40 262 28 282 32 298 35 306 46 312 58L336 78C340 86 334 92 324 92L284 98C258 98 242 86 240 66Z" fill="#e06a24" stroke="#3a1a08" stroke-width="2"/><path d="M262 94C270 82 290 80 306 84L330 84C334 88 330 92 324 92L284 98C274 98 268 97 262 94Z" fill="#fff" pointer-events="none"/><circle cx="296" cy="58" r="5" fill="#10241a"/><circle cx="298" cy="56" r="1.600" fill="#fff"/>')}
+    ${part('cenich', 'čenich', '<ellipse class="shape" cx="335" cy="77" rx="9" ry="7.500" fill="#1c1410" stroke="#1c1410" stroke-width="2"/>', '<rect x="306" y="50" width="54" height="58" fill="#fff" fill-opacity="0"/>')}</svg>`,
+  houba: () => `<svg viewBox="0 0 340 352">
+    <rect x="0" y="274" width="340" height="78" fill="#b98d62"/><path d="M0 274H340" stroke="#4c7a3a" stroke-width="7"/>
+    ${part('podhoubi', 'podhoubí', '<path class="shape" d="M170 284C168 302 150 306 128 314M170 284C172 306 190 308 214 316M170 288V338M128 314L92 308M128 314L104 336M214 316L250 308M214 316L240 338M170 314L150 340M170 314L192 340M92 308L56 320M250 308L288 322" stroke="#fff8ea" stroke-width="4" stroke-linecap="round" fill="none"/>', '<rect x="20" y="298" width="300" height="54" fill="#fff" fill-opacity="0"/>')}
+    ${part('noha', 'noha', '<path class="shape" d="M150 120H190L199 266H141Z" fill="#f3ecd9" stroke="#3a3428" stroke-width="2"/>', '<rect x="112" y="190" width="116" height="58" fill="#fff" fill-opacity="0"/>')}
+    ${part('pochva', 'pochva', '<path class="shape" d="M126 246L138 256 148 246 158 258 170 248 182 258 192 246 202 256 214 246C222 278 204 294 170 294 136 294 118 278 126 246Z" fill="#cbb58a" stroke="#3a3428" stroke-width="2" stroke-linejoin="round"/>', '<rect x="112" y="248" width="116" height="50" fill="#fff" fill-opacity="0"/>')}
+    ${part('prsten', 'prsten', '<path class="shape" d="M146 143C156 137 184 137 194 143L210 180C191 192 149 192 130 180Z" fill="#e4d6ae" stroke="#3a3428" stroke-width="2"/>', '<rect x="112" y="142" width="116" height="48" fill="#fff" fill-opacity="0"/>')}
+    ${part('lupeny', 'lupeny', `<path class="shape" d="M64 92H276C256 154 84 154 64 92Z" fill="#fbf6e6" stroke="#3a3428" stroke-width="2"/><path d="${[88, 104, 120, 136, 152, 170, 188, 204, 220, 236, 252].map(x => `M${x} 93L${f1(170 + (x - 170) * .8)} ${f1(135 - Math.abs(x - 170) * .15)}`).join('')}" stroke="#3a3428" stroke-width="1.600" pointer-events="none"/>`, '<rect x="60" y="88" width="220" height="55" fill="#fff" fill-opacity="0"/>')}
+    ${part('klobouk', 'klobouk', '<path class="shape" d="M54 92C58 38 116 12 170 12S282 38 286 92C240 100 100 100 54 92Z" fill="#cf2a22" stroke="#3a3428" stroke-width="2"/><g fill="#fff" pointer-events="none"><ellipse cx="120" cy="48" rx="13" ry="9"/><ellipse cx="172" cy="34" rx="14" ry="9"/><ellipse cx="226" cy="50" rx="13" ry="9"/><ellipse cx="88" cy="76" rx="11" ry="7"/><ellipse cx="150" cy="72" rx="14" ry="9"/><ellipse cx="204" cy="78" rx="12" ry="8"/><ellipse cx="256" cy="78" rx="10" ry="7"/></g>')}</svg>`
+};
+
+/* ---------- navigace ---------- */
+let view = { s: 'home', d: 0 }, run = null, season = seasonNow();
+function go(v, replace) {
+  hush(); view = { ...v, d: replace ? view.d : view.d + 1 };
+  try { history[replace ? 'replaceState' : 'pushState'](view, ''); } catch (e) { }
+  render(true);
+}
+function back() { if (view.d > 0 && history.state && history.state.d === view.d) history.back(); else { view.d = 0; go({ s: 'home' }, true); } }
+addEventListener('popstate', e => { hush(); view = e.state || { s: 'home', d: 0 }; render(true); });
+function render(fresh) {
+  if (view.s === 'run' && !run && mem.run) run = mem.run;
+  if ((view.s === 'run' && !run) || (view.s === 'end' && !ended) || !screens[view.s]) { view = { s: 'home', d: view.d }; try { history.replaceState(view, ''); } catch (e) { } }
+  const [sec, html] = screens[view.s](view);
+  $app.dataset.sec = sec; document.body.dataset.season = seasonNow(); $app.innerHTML = html;
+  if (fresh) { scrollTo(0, 0); const h = $app.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  else { const f = $app.querySelector('[data-focus]'); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } }
+}
+const announce = t => { $live.textContent = ''; setTimeout(() => $live.textContent = t, 60); };
+const top_ = (mid, sayText) => `<header class="top"><div><button class="link" data-do="back">Zpět</button>${mid}${sayText ? `<button class="icon say-cs" data-do="say" data-text="${esc(sayText)}" aria-label="Přečíst nahlas">${speaker}</button>` : ''}</div></header>`;
+const mark = (cls = '') => `<span class="mark ${cls}" aria-hidden="true"></span>`;
+const board = (sec, act, b, small) => `<button class="board" data-sec="${sec}" data-do="go" data-s="${act}">${mark()}<span><b>${b}</b><small>${small}</small></span><i></i></button>`;
+
+/* ---------- balíčky karet ---------- */
+const lessonOf = a => LES.find(l => l.pages.includes(a.sourcePages[0]));
+const questions = l => ACTS.filter(a => a.kind !== 'walk' && lessonOf(a) === l);
+const freshCard = id => { const a = ACT.get(id); return { opts: a.options ? shuffle(a.options.map(o => o.id)) : null, tried: [], hint: false, alt: false, done: false }; };
+function startCards(o, replace) { run = { type: 'cards', i: 0, ...o, st: freshCard(o.ids[0]) }; keep(); go({ s: 'run' }, replace); }
+function keep() { mem.run = run && run.type === 'cards' ? { ...run, at: Date.now() } : null; save(); }
+function trio() {
+  const ok = a => season === 'vse' || a.seasons.includes(season);
+  const start = ['les-vrstvy', 'briza', 'zima-spanek'];
+  let ids;
+  if (season === 'zima' && !mem.used.length) ids = start;
+  else {
+    const take = (pool, topics) => { let free = pool.filter(a => !mem.used.includes(a.id)); if (!free.length) { mem.used = mem.used.filter(id => !pool.some(a => a.id === id)); free = pool; } const list = shuffle(free), a = list.find(x => !topics.includes(x.topic)) || list[0]; mem.used.push(a.id); return a; };
+    const w = ACTS.filter(a => a.kind === 'walk' && ok(a)), q = ACTS.filter(a => a.kind !== 'walk' && !a.art && ok(a));
+    const a = take(w, []), b = take(w.filter(x => x !== a), [a.topic]), c = take(q, [a.topic, b.topic]); ids = [a.id, b.id, c.id];
+  }
+  mem.used = [...new Set(mem.used.concat(ids))]; save(); return ids;
+}
+let ended = null;
+function finishCards() {
+  const r = run, next = HERB.find(h => !mem.herb.includes(h.id)); if (next) mem.herb.push(next.id);
+  ended = { sec: r.sec, lesson: r.lesson, mix: r.mix, leaf: next }; run = null; keep(); go({ s: 'end' }, true);
+}
+function nextCard() { hush(); run.i++; if (run.i >= run.ids.length) return finishCards(); run.st = freshCard(run.ids[run.i]); keep(); render(true); }
+
+/* ---------- obrazovky ---------- */
+const screens = {
+  home() {
+    const n = mem.review.length, h = mem.herb.length;
+    return ['parent', `<div class="hero">${scene(seasonNow())}<h1>Lesní prvouka</h1><p>Kam dnes půjdeme?</p></div>
+    <nav class="post" aria-label="Rozcestník">
+      ${mem.run ? `<button class="board" data-sec="${mem.run.sec}" data-do="resume">${mark()}<span><b>Pokračovat</b><small>karta ${mem.run.i + 1} z ${mem.run.ids.length}</small></span><i></i></button>` : ''}
+      ${board('walk', 'walk', 'Na procházku', 'tři karty a telefon do kapsy')}
+      ${board('home', 'lessons', 'Učíme se doma', 'čtení, hry a otázky')}
+      ${board('herb', 'herb', 'Můj herbář', h ? `${h} z ${HERB.length} stromů` : 'zatím čeká na první list')}
+      ${board('review', 'review', 'Zopakovat si', n ? plural(n, 'karta čeká', 'karty čekají', 'karet čeká') : 'teď nic nečeká')}
+    </nav><footer class="foot"><button class="link" data-do="go" data-s="parent">Pro rodiče</button></footer>`];
+  },
+  walk() {
+    return ['walk', `${top_('<span class="name">Na procházku</span>')}<main>
+      <h1>Kdy jdeme ven?</h1>
+      <div class="chips" role="group" aria-label="Roční období">${[...Object.entries(SEASONS), ['vse', 'Všechno']].map(([k, t]) => `<button class="chip" data-do="season" data-id="${k}" aria-pressed="${season === k}">${t}</button>`).join('')}</div>
+      <ul class="rules"><li>Zůstáváme na cestě a s dospělým.</li><li>Houby a plody jen očima. Netrháme je a neochutnáváme.</li><li>Zvířata nerušíme a do úkrytů nelezeme.</li><li>Dlouhé kalhoty, pevné boty, a když je teplo, i sprej proti klíšťatům.</li></ul>
+      <p class="lead" id="offline">${offline ? 'Připraveno i bez signálu.' : ''}</p>
+    </main><div class="bar"><button class="btn" data-do="trio">Vzít si tři karty</button><button class="btn alt" data-do="go" data-s="hunt">Hledačka: co kdo uvidí</button></div>`];
+  },
+  hunt() {
+    const se = season === 'vse' ? seasonNow() : season, list = D.hledacka[se];
+    const seen = mem.hunt && mem.hunt.se === se ? mem.hunt.seen : [], all = seen.length === list.length;
+    return ['walk', `${top_(`<span class="name">Hledačka</span>`)}<main><h1>${all ? 'Máte úplně všechno!' : 'Kdo to uvidí první?'}</h1>
+      <p>${all ? 'Který nález byl nejlepší?' : 'Kdo něco uvidí, zavolá a ukáže. Pak na to ťukněte.'}</p>
+      <div class="hunt">${list.map((t, i) => `<button class="spot" data-do="spot" data-id="${i}" data-se="${se}" aria-pressed="${seen.includes(i)}">${esc(cap(t))}<span>${seen.includes(i) ? '✓ Máme' : 'Hledáme'}</span></button>`).join('')}</div>
+      ${seen.length ? '<button class="link" data-do="huntreset">Začít znovu</button>' : ''}</main>`];
+  },
+  run() { return RUN[run.type](); },
+  end() {
+    const e = ended, L = e.lesson && LES.find(l => l.id === e.lesson), n = mem.review.length;
+    return [e.sec, `${top_('<span class="name">Hotovo</span>')}<main>
+      <h1>${e.leaf ? 'Do herbáře přibyl nový strom: ' + esc(e.leaf.name.toLowerCase()) : 'Výborně, máte hotovo'}</h1>
+      ${e.leaf ? art(e.leaf.id, 'award', e.leaf.name) + `<p>${esc(e.leaf.look)}</p>` : '<p>Herbář už je plný. Můžete si v něm listovat, kdy chcete.</p>'}
+      ${e.sec !== 'walk' && n ? `<p class="lead">V balíčku Zopakovat si ${n > 1 && n < 5 ? 'jsou' : 'je'} ${plural(n, 'karta', 'karty', 'karet')}.</p>` : ''}
+    </main><div class="bar">${e.sec === 'walk' ? '<button class="btn" data-do="trio" data-r="1">Další tři karty</button>' : L ? `<button class="btn" data-do="back">Zpět na lekci</button>` : e.mix ? '<button class="btn" data-do="mix" data-r="1">Dalších šest karet</button>' : '<button class="btn" data-do="home">Na rozcestník</button>'}
+      ${e.sec === 'walk' || L || e.mix ? '<button class="btn alt" data-do="home">Stačí, na rozcestník</button>' : ''}</div>`];
+  },
+  lessons() {
+    return ['home', `${top_('<span class="name">Učíme se doma</span>')}<main><h1>Co budeme probírat?</h1>
+      <div class="list"><button class="item" data-do="mix">${mark()}<span><b>Všechno dohromady</b><small>šest náhodných otázek</small></span></button>
+      ${LES.map(l => `<button class="item" data-do="go" data-s="lesson" data-id="${l.id}"><span class="num">${[...l.pages].sort((a, b) => a - b).join(', ')}</span><span><b>${esc(l.title)}</b></span>${mem.read.includes(l.id) ? '<span class="done">✓ čteno</span>' : ''}</button>`).join('')}
+      <button class="item" data-do="go" data-s="english">${mark()}<span><b>Anglická slovíčka</b><small>${plural(WORDS.length, 'slovo', 'slova', 'slov')} z učebnice</small></span></button></div>
+      <p class="lead">Čísla vlevo jsou strany v učebnici.</p></main>`];
+  },
+  lesson(v) {
+    const l = LES.find(x => x.id === v.id) || LES[0], q = questions(l);
+    return ['home', `${top_(`<span class="name">${cap(pages(l.pages))}</span>`)}<main><h1>${esc(l.title)}</h1>
+      <div class="list"><h2>Přečíst si</h2><button class="item" data-do="read" data-id="${l.id}">${mark()}<span><b>Kartičky</b><small>${plural(l.cards.length, 'krátká kartička', 'krátké kartičky', 'krátkých kartiček')}</small></span>${mem.read.includes(l.id) ? '<span class="done">✓ čteno</span>' : ''}</button>
+      <h2>Zahrát si</h2>${l.games.map(g => `<button class="item" data-do="game" data-id="${g}">${mark()}<span><b>${esc(GAMES[g].title)}</b><small>${{ sort: 'třídění', pairs: 'dvojice', body: 'ukazování na obrázku' }[GAMES[g].type]}</small></span></button>`).join('')}
+      <h2>Odpovídat</h2><button class="item" data-do="ask" data-id="${l.id}">${mark()}<span><b>Otázky</b><small>${plural(q.length, 'otázka', 'otázky', 'otázek')}, za všechny strom do herbáře</small></span></button></div></main>`];
+  },
+  english() {
+    return ['home', `${top_('<span class="name">Anglická slovíčka</span>')}<main><h1>Slovíčka z učebnice</h1><div>${WORDS.map(w => `<div class="en"><span>${esc(w.cs)}</span><b lang="en">${esc(w.en)}</b><button class="icon say-en" data-do="say" data-lang="en" data-text="${esc(w.en)}" aria-label="Přehrát ${esc(w.en)}">${speaker}</button></div>`).join('')}</div></main>
+      <div class="bar"><button class="btn" data-do="words">Hrát dvojice</button></div>`];
+  },
+  herb() {
+    return ['herb', `${top_('<span class="name">Můj herbář</span>')}<main><h1>${mem.herb.length === HERB.length ? 'Herbář je plný' : 'Sbírka stromů'}</h1><p>${mem.herb.length === HERB.length ? 'Ťukni na strom a zopakuj si, co o něm víš.' : 'Za každý dokončený balíček karet přibude jeden strom.'}</p>
+      <div class="herb">${HERB.map(h => mem.herb.includes(h.id) ? `<button class="leaf" data-do="go" data-s="leaf" data-id="${h.id}"><svg viewBox="0 0 100 100" aria-hidden="true">${ART[h.id]()}</svg>${esc(h.name)}</button>` : '<div class="leaf none">ještě čeká</div>').join('')}</div></main>`];
+  },
+  leaf(v) {
+    const h = HERB.find(x => x.id === v.id) || HERB[0];
+    return ['herb', `${top_(`<span class="name">Můj herbář</span>`, `${h.name}. ${h.look} Plody: ${h.fruit}. ${h.fact}`)}<main><h1>${esc(h.name)}</h1>${art(h.id, 'art', h.name)}
+      <dl><div><dt>${cap(h.kind)}</dt><dd>${esc(h.look)}</dd></div><div><dt>Plody</dt><dd>${esc(cap(h.fruit))}</dd></div><div><dt>Víš, že</dt><dd>${esc(h.fact)}</dd></div></dl>
+      <p class="lead">Kreslený obrázek. Skutečný strom najdeš v učebnici na straně ${h.page}.</p></main>`];
+  },
+  review() {
+    const n = mem.review.length;
+    return ['review', `${top_('<span class="name">Zopakovat si</span>')}<main><h1>${n ? 'Tyhle ještě procvičíme' : 'Teď není co opakovat'}</h1>
+      <p>${n ? 'Karta odsud zmizí, až ji napoprvé zvládneš.' : 'Otázka se sem uloží sama, když napoprvé nevyjde. Rodič ji sem může přidat u každé karty.'}</p>
+      ${n ? `<ul class="rules">${mem.review.map(i => `<li>${esc(ACT.get(i).title)}</li>`).join('')}</ul>` : ''}</main>
+      <div class="bar">${n ? `<button class="btn" data-do="redo">Začít opakovat</button>` : '<button class="btn" data-do="home">Na rozcestník</button>'}</div>`];
+  },
+  parent() {
+    return ['parent', `${top_('<span class="name">Pro rodiče</span>')}<main><h1>Jak s tím pracovat</h1>
+      <p>Doma jděte po lekcích: přečíst kartičky, zahrát si, odpovědět na otázky. Venku stačí tři karty. Přečtěte je nahlas a telefon schovejte.</p>
+      <p>Odpověď vždy jde ukázat a každou kartu přeskočit. Co napoprvé nevyjde, uloží se do balíčku Zopakovat si.</p>
+      <h2>Mapa učebnice</h2><p class="lead">Prvouka 2, strany 16 až 32. Text je vlastními slovy, ne přepis.</p>
+      <div>${D.pages.map(p => `<details><summary>${p.bookPage}. ${esc(p.title)}</summary><div><ul class="rules">${p.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${p.english ? `<p>Anglicky: ${esc(p.english.cs)} = <span lang="en">${esc(p.english.en)}</span></p>` : ''}</div></details>`).join('')}</div>
+      <h2>Kde se aplikace od knihy liší</h2><ul class="rules"><li>Strana 30 radí hledat sever podle letokruhů. To není spolehlivé, proto to tu není.</li><li>Kniha popisuje i sběr hub. Tady se houby jen pozorují a jedlost se podle aplikace neurčuje.</li></ul>
+      <h2>Uložená data</h2><p>${stored ? 'V tomto telefonu je uložený jen postup: herbář, přečtené lekce a karty k zopakování. Nic se nikam neposílá.' : 'Prohlížeč ukládání nepovolil. Postup zmizí po zavření stránky, vše ostatní funguje.'}</p>
+      ${view.sure ? '<div class="note no"><b>Opravdu smazat celý postup?</b>Herbář i karty k zopakování zmizí.</div><div class="row"><button class="btn alt" data-do="wipe" data-focus>Ano, smazat</button><button class="btn alt" data-do="nowipe">Nechat</button></div>' : '<button class="btn alt" data-do="askwipe">Smazat postup</button>'}
+      <p class="lead">Verze __VERSION__</p></main>`];
+  }
+};
+
+const progress = () => run.ids.length <= 3
+  ? `<div class="steps" role="img" aria-label="Karta ${run.i + 1} ze ${run.ids.length}">${run.ids.map((_, i) => mark(i < run.i ? '' : i === run.i ? 'now' : 'todo')).join('')}</div>`
+  : `<span class="count">${run.i + 1} z ${run.ids.length}</span>`;
+const list_ = (o, k) => o.filter(x => x[1] === k).map(x => esc(x[0])).join(', ');
+const NOM = { hlavu: 'hlava', nohu: 'noha', pochvu: 'pochva' };
+const nom = s => NOM[s] || s;
+const MANY = ['nohy', 'usi', 'predni', 'zadni', 'lupeny'];
+const thisIs = p => `tohle ${MANY.includes(p[0]) ? 'jsou' : 'je'} ${nom(p[1])}.`;
+
+const RUN = {
+  cards() {
+    const a = ACT.get(run.ids[run.i]), st = run.st, right = a.options && a.options.find(o => o.id === a.correctOptionId);
+    const byHand = a.kind === 'quiz' && st.done && !st.shown, wrong = a.kind === 'quiz' && st.tried.length && !st.done;
+    const text = a.prompt + (a.options ? ' ' + st.opts.map(id => a.options.find(o => o.id === id).text.replace(/\.$/, '')).join('. Nebo: ') + '.' : '') + (st.done ? ' ' + a.answer : '');
+    const opts = a.options ? `<div class="opts">${st.opts.map(id => { const o = a.options.find(x => x.id === id), t = st.tried.includes(id), r = st.done && o === right; return `<button class="opt ${r ? 'right' : t ? 'wrong' : st.done ? 'rest' : ''}" data-do="opt" data-id="${id}" ${t || st.done ? 'disabled' : ''}><span>${esc(o.text)}</span>${r ? '<span class="st">✓ správně</span>' : t ? '<span class="st">✕ to ne</span>' : ''}</button>`; }).join('')}</div>` : '';
+    const main = `<main><p class="eyebrow">${mark()}${esc(a.title)}</p><h1 class="prompt">${esc(a.prompt)}</h1>
+      ${a.art ? art(a.art, 'art', 'Obrázek k otázce') : ''}
+      ${a.kind === 'walk' && !st.alt && !st.done ? '<p class="eyes">Telefon dolů, oči nahoru.</p>' : ''}
+      ${st.alt ? `<div class="note swap" ${st.last === 'alt' ? 'data-focus tabindex="-1"' : ''}><b>Zkuste místo toho</b>${esc(a.fallback)}</div>` : ''}
+      ${opts}
+      ${wrong ? '<p class="note no"><b>Zkus to ještě jednou.</b></p>' : ''}
+      ${st.hint && !st.done ? `<div class="note" ${st.last === 'hint' ? 'data-focus tabindex="-1"' : ''}><b>Nápověda</b>${esc(a.hint)}</div>` : ''}
+      ${st.done ? `<div class="note ok"><b>${byHand ? 'Ano!' : 'Odpověď'}</b>${esc(a.answer)}</div>` : ''}
+      ${st.out ? '<p class="lead">Tohle už umíš. Karta z opakování zmizela.</p>' : ''}
+      <details ${st.par ? 'open' : ''}><summary>Pro rodiče</summary><div><p>${cap(pages(a.sourcePages))} v učebnici.</p><button class="btn alt" data-do="flag" aria-pressed="${inReview(a.id)}">${inReview(a.id) ? '✓ Je v balíčku Zopakovat si' : 'Přidat do balíčku Zopakovat si'}</button></div></details></main>`;
+    const selfCheck = a.kind === 'talk' && st.done && run.sec !== 'walk';
+    const bar = st.done
+      ? (selfCheck ? '<button class="btn" data-do="knew" data-focus>Tohle vím</button><button class="btn alt" data-do="again">Ještě si to zopakujeme</button>' : `<button class="btn" data-do="next" data-focus>${run.i + 1 < run.ids.length ? 'Další karta' : 'Hotovo'}</button>`)
+      : `<div class="row">${st.hint ? '' : '<button class="btn alt" data-do="hint">Nápověda</button>'}${a.fallback && !st.alt ? '<button class="btn alt" data-do="alt">Tady to nevidím</button>' : ''}<button class="btn alt" data-do="next">Přeskočit</button>${a.kind === 'quiz' ? '<button class="btn alt" data-do="show">Ukázat odpověď</button>' : ''}</div>${a.kind === 'quiz' ? '' : '<button class="btn" data-do="show">Ukázat odpověď</button>'}`;
+    return [run.sec, top_(progress(), text) + main + `<div class="bar">${bar}</div>`];
+  },
+  read() {
+    const c = run.cards[run.i], last = run.i === run.cards.length - 1;
+    return ['home', `${top_(`<span class="count">${run.i + 1} z ${run.cards.length}</span>`, plain(c.text))}<main class="words"><h1 class="eyebrow">${mark()}${esc(run.title)}</h1>${c.art ? art(c.art, 'art', 'Kreslený obrázek') : ''}<p class="big">${rich(c.text)}</p></main>
+      <div class="bar"><button class="btn" data-do="readnext">${last ? 'Mám přečteno' : 'Další'}</button>${run.i ? '<button class="btn alt" data-do="readprev">O kartičku zpět</button>' : ''}</div>`];
+  },
+  sort() {
+    const g = GAMES[run.game], note = g.note ? `<p class="lead">${esc(g.note)}</p>` : '';
+    if (!run.queue.length) return ['home', `${top_('<span class="name">Hotovo</span>')}<main><h1>Roztříděno!</h1>${note}<div class="sum">${g.bins.map(b => `<div><b>${esc(b.text)}</b><br>${list_(g.items, b.id)}</div>`).join('')}</div></main><div class="bar"><button class="btn" data-do="back">Zpět</button><button class="btn alt" data-do="game" data-id="${run.game}" data-r="1">Hrát znovu</button></div>`];
+    const w = run.queue[0];
+    return ['home', `${top_(`<span class="count">ještě ${run.queue.length}</span>`, `${w[0]}. ${g.prompt}`)}<main><h1 class="prompt">${esc(g.prompt)}</h1><p class="word">${esc(w[0])}</p>
+      ${run.tried.length ? '<p class="note no"><b>Zkus to ještě jednou.</b></p>' : run.last ? `<p class="note ok"><b>Ano!</b>${esc(run.last)}</p>` : ''}
+      <div class="opts">${g.bins.map(b => `<button class="opt ${run.tried.includes(b.id) ? 'wrong' : ''}" data-do="bin" data-id="${b.id}" ${run.tried.includes(b.id) ? 'disabled' : ''}><span>${esc(b.text)}</span>${run.tried.includes(b.id) ? '<span class="st">✕ to ne</span>' : ''}</button>`).join('')}</div>${note}</main>`];
+  },
+  pairs() {
+    const done = run.ok.length === run.pairs.length, n = i => run.ok.indexOf(i) + 1;
+    const col = (side, order) => `<div>${order.map(i => { const ok = run.ok.includes(i); return `<button class="pair ${ok ? 'ok' : ''}" ${side && run.en ? 'lang="en"' : ''} data-do="pair" data-side="${side}" data-id="${i}" aria-pressed="${!ok && run.sel && run.sel[0] === side && run.sel[1] === i ? 'true' : 'false'}" ${ok ? 'disabled' : ''}>${ok ? `<span class="n">${n(i)}.</span>` : ''}${esc(run.pairs[i][side])}</button>`; }).join('')}</div>`;
+    return ['home', `${top_(`<span class="count">${run.ok.length} z ${run.pairs.length}</span>`)}<main><h1 class="prompt">${done ? 'Všechny dvojice máš!' : esc(run.prompt)}</h1>
+      ${run.msg ? `<p class="note ${run.msg[0]}"><b>${esc(run.msg[1])}</b></p>` : ''}<div class="cols">${col(0, run.left)}${col(1, run.right)}</div></main>
+      ${done ? `<div class="bar"><button class="btn" data-do="back" data-focus>Zpět</button><button class="btn alt" data-do="${run.en ? 'words' : 'game'}" data-id="${run.game || ''}" data-r="1">${run.en ? 'Dalších pět slov' : 'Hrát znovu'}</button></div>` : ''}`];
+  },
+  body() {
+    const g = GAMES[run.game], done = run.i >= run.order.length, p = done ? null : g.parts[run.order[run.i]], note = g.note ? `<p class="lead">${esc(g.note)}</p>` : '';
+    return ['home', `${top_(`<span class="count">${done ? 'Hotovo' : `${run.i + 1} z ${run.order.length}`}</span>`, done ? '' : 'Ukaž ' + p[1])}<main><h1 class="prompt">${done ? 'Teď ukaž části na sobě. Co máš taky?' : 'Ukaž ' + esc(p[1]) + '.'}</h1>
+      <div class="draw">${DRAW[g.drawing]()}</div>${run.msg ? `<p class="note ${run.msg[0]}"><b>${esc(run.msg[1])}</b></p>` : ''}
+      ${done ? `<p><b>${g.parts.map(x => esc(nom(x[1]))).join(', ')}</b></p>` : ''}${note}</main>
+      ${done ? `<div class="bar"><button class="btn" data-do="back">Zpět</button><button class="btn alt" data-do="game" data-id="${run.game}" data-r="1">Hrát znovu</button></div>` : ''}`];
+  }
+};
+
+/* ---------- akce ---------- */
+function startPairs(pairs, o, r) { const ix = pairs.map((_, i) => i); let right = shuffle(ix); run = { type: 'pairs', pairs, left: shuffle(ix), right, ok: [], sel: null, msg: null, ...o }; go({ s: 'run' }, r); }
+const DO = {
+  back, home() { go({ s: 'home' }); },
+  go(b) { go({ s: b.s, id: b.id }); },
+  say(b) { say(b.text, b.lang || 'cs'); },
+  resume() { run = mem.run; go({ s: 'run' }); },
+  season(b) { season = b.id; render(); const c = $app.querySelector('.chip[aria-pressed=true]'); if (c) c.focus(); },
+  trio(b) { startCards({ sec: 'walk', ids: trio() }, !!b.r); },
+  mix(b) { startCards({ sec: 'home', mix: true, ids: shuffle(ACTS.filter(a => a.kind !== 'walk')).slice(0, 6).map(a => a.id) }, !!b.r); },
+  ask(b) { startCards({ sec: 'home', lesson: b.id, ids: shuffle(questions(LES.find(l => l.id === b.id))).map(a => a.id) }); },
+  redo() { startCards({ sec: 'review', ids: mem.review.slice(0, 10) }); },
+  spot(b) { const i = +b.id; let h = mem.hunt && mem.hunt.se === b.se ? mem.hunt : { se: b.se, seen: [] }; h = { se: b.se, day: today(), seen: h.seen.includes(i) ? h.seen.filter(x => x !== i) : h.seen.concat(i) }; mem.hunt = h; save(); const y = scrollY; render(); scrollTo(0, y); $app.querySelectorAll('.spot')[i].focus({ preventScroll: true }); },
+  huntreset() { mem.hunt = null; save(); render(true); },
+  opt(b) {
+    const a = ACT.get(run.ids[run.i]), st = run.st; if (st.done || st.tried.includes(b.id)) return; st.last = '';
+    if (b.id === a.correctOptionId) { st.done = true; if (!st.tried.length && run.sec === 'review' && inReview(a.id)) { setReview(a.id, false); st.out = true; } announce('Ano! ' + a.answer); }
+    else { st.tried.push(b.id); setReview(a.id, true); announce('Zkus to ještě jednou.'); }
+    keep(); render();
+  },
+  hint() { run.st.hint = true; run.st.last = 'hint'; keep(); render(); },
+  alt() { run.st.alt = true; run.st.last = 'alt'; keep(); render(); },
+  show() { const a = ACT.get(run.ids[run.i]); run.st.done = run.st.shown = true; announce('Odpověď: ' + a.answer); keep(); render(); },
+  next() { nextCard(); },
+  knew() { const id = run.ids[run.i]; if (inReview(id)) setReview(id, false); nextCard(); },
+  again() { setReview(run.ids[run.i], true); nextCard(); },
+  flag() { const id = run.ids[run.i]; setReview(id, !inReview(id)); run.st.par = true; run.st.last = ''; const y = scrollY; render(); scrollTo(0, y); const f = $app.querySelector('[data-do=flag]'); if (f) f.focus({ preventScroll: true }); },
+  read(b) { const l = LES.find(x => x.id === b.id); run = { type: 'read', cards: l.cards, title: l.title, lesson: l.id, i: 0 }; go({ s: 'run' }); },
+  readnext() { if (run.i < run.cards.length - 1) { run.i++; hush(); render(true); } else { if (!mem.read.includes(run.lesson)) mem.read.push(run.lesson); save(); back(); } },
+  readprev() { run.i--; hush(); render(true); },
+  game(b) {
+    const g = GAMES[b.id], r = !!b.r;
+    if (g.type === 'sort') { run = { type: 'sort', game: b.id, queue: shuffle(g.items), tried: [], last: '' }; go({ s: 'run' }, r); }
+    else if (g.type === 'pairs') startPairs(g.pairs, { game: b.id, prompt: g.prompt }, r);
+    else { run = { type: 'body', game: b.id, order: shuffle(g.parts.map((_, i) => i)), i: 0, msg: null }; go({ s: 'run' }, r); }
+  },
+  words(b) { startPairs(shuffle(WORDS).slice(0, 5).map(w => [w.cs, w.en]), { en: true, prompt: 'Najdi české slovo a k němu anglické.' }, !!b.r); },
+  bin(b) {
+    const g = GAMES[run.game], w = run.queue[0];
+    if (b.id === w[1]) { run.queue.shift(); if (run.tried.length) run.queue.push(w); run.last = `${cap(w[0])}: ${g.bins.find(x => x.id === b.id).text.toLowerCase()}`; run.tried = []; announce('Ano. ' + run.last); render(!run.queue.length); if (run.queue.length) { const h = $app.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    else { run.tried.push(b.id); announce('Zkus to ještě jednou.'); render(); }
+  },
+  pair(b) {
+    const side = +b.side, i = +b.id;
+    if (run.sel && run.sel[0] !== side) {
+      if (run.sel[1] === i) { run.ok.push(i); run.msg = ['ok', `Ano! ${run.pairs[i][0]} a ${run.pairs[i][1]}`]; if (run.en) say(run.pairs[i][1], 'en'); }
+      else run.msg = ['no', 'Zkus to ještě jednou.'];
+      run.sel = null; announce(run.msg[1]);
+    } else { run.sel = run.sel && run.sel[1] === i ? null : [side, i]; run.msg = null; }
+    render(); const f = $app.querySelector(`.pair[data-side="${side}"][data-id="${i}"]`); if (f && !f.disabled) f.focus({ preventScroll: true });
+  },
+  part(b) {
+    const g = GAMES[run.game]; if (run.i >= run.order.length) return; const p = g.parts[run.order[run.i]], hit = g.parts.find(x => x[0] === b.id);
+    if (hit === p) { run.i++; run.msg = ['ok', `Ano, ${thisIs(p)}`]; } else run.msg = ['no', `${cap(thisIs(hit))} Zkus to ještě jednou.`];
+    announce(run.msg[1] + (run.i < run.order.length ? ' Ukaž ' + g.parts[run.order[run.i]][1] : '')); render();
+    const el = $app.querySelector(`.draw [data-id="${b.id}"]`); if (el) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 900); el.focus({ preventScroll: true }); }
+  },
+  askwipe() { view.sure = true; render(); }, nowipe() { view.sure = false; render(); },
+  wipe() { mem = EMPTY(); mem.day = today(); run = null; ended = null; try { localStorage.removeItem(KEY); } catch (e) { } view.d = 0; go({ s: 'home' }, true); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b && !b.disabled) DO[b.dataset.do](b.dataset); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-do]')) { e.preventDefault(); DO[e.target.dataset.do](e.target.dataset); } });
+
+/* ---------- režim bez signálu ---------- */
+let offline = false;
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').catch(() => { });
+  navigator.serviceWorker.ready.then(() => { offline = true; const p = document.getElementById('offline'); if (p) p.textContent = 'Připraveno i bez signálu.'; });
+}
+
+try { if (history.state && history.state.s) view = history.state; else history.replaceState(view, ''); } catch (e) { }
+render(true);
+</script>
+</body>
+</html>

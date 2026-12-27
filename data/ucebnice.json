@@ -1,0 +1,439 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": {
+    "title": "Prvouka 2",
+    "subtitle": "Učebnice pro 2. ročník základní školy",
+    "edition": "Druhé aktualizované vydání",
+    "rvpVersionEffectiveFrom": "2021-09-01",
+    "scanFile": "Adobe Scan 26 Dec 2026.pdf",
+    "pdfPageCount": 18,
+    "coverPdfPage": 18,
+    "bookPages": [
+      16,
+      32
+    ],
+    "language": "cs",
+    "mode": "paraphrased-learning-content"
+  },
+  "topicLabels": {
+    "podzim": "Podzim",
+    "sklizen": "Sklizeň, ovoce a zelenina",
+    "zvirata": "Ptáci a savci",
+    "les": "Les",
+    "stromy": "Stromy a typy lesa",
+    "rostliny": "Keře a plody",
+    "houby": "Houby",
+    "zima": "Živočichové v zimě"
+  },
+  "pages": [
+    {
+      "bookPage": 16,
+      "pdfPage": 1,
+      "id": "podzim-obraz",
+      "title": "Podzim: obrázek ze sadu a zahrady",
+      "topic": "podzim",
+      "type": "scene",
+      "facts": [
+        "Strana je především obrázková: v sadu a zahradě probíhá podzimní sklizeň."
+      ],
+      "visuals": [
+        "V korunách a pod stromy jsou jablka, hrušky a švestky. V zahradě jsou brambory, mrkev, cibule a další kořenová zelenina; některé světlé kořeny nelze ze skenu jistě odlišit.",
+        "Žebřík, koše, přepravka s jablky, podzimně zbarvené listí a ptáci na drátech nebo v letu. Druh ptáků zde není popsaný."
+      ],
+      "schoolExercises": [
+        "Navazuje na stranu 17: pojmenovat ovoce, zeleninu a činnosti při sklizni."
+      ],
+      "editorNotes": [],
+      "english": null
+    },
+    {
+      "bookPage": 17,
+      "pdfPage": 2,
+      "id": "podzim",
+      "title": "Podzim",
+      "topic": "podzim",
+      "type": "lesson",
+      "facts": [
+        "Podzimní rovnodennost nastává kolem 23. září. Den a noc jsou přibližně stejně dlouhé; nejde o pevné datum.",
+        "Na podzim se ochlazuje, často prší a fouká chladný vítr.",
+        "Sklízejí se brambory, mrkev, celer a cibule; ze stromů se češou jablka, hrušky a švestky. Sklízejí se také ořechy.",
+        "Listy běžných opadavých listnatých stromů mění barvu, mohou žloutnout či červenat a potom opadávají."
+      ],
+      "visuals": [
+        "Fotografie javoru, jírovce a lípy s detaily listů nebo plodů. Jírovec má plody obsahující semena běžně zvaná kaštany; nejsou na ochutnávání."
+      ],
+      "schoolExercises": [
+        "Báseň o barevném listí, podzimním větru a pouštění draka; práce s výrazem do zlata, zkušenostmi z podzimu a s obrázkem na str. 16."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "podzim",
+        "en": "autumn"
+      }
+    },
+    {
+      "bookPage": 18,
+      "pdfPage": 3,
+      "id": "ovoce",
+      "title": "Ovoce",
+      "topic": "sklizen",
+      "type": "lesson",
+      "facts": [
+        "Mnoho druhů ovoce roste na stromech nebo keřích. Ovoce obsahuje vitaminy a jí se čerstvé i zpracované (kompot, sirup, mošt, marmeláda, sušené ovoce).",
+        "Meruňka a višeň rostou na stromech; rybíz a angrešt na keřích. Jablko má jadérka, švestka pecku, bobule hroznu může mít semena; existují i bezsemenné odrůdy.",
+        "Učebnice uvádí banán, pomeranč, mandarinku a kiwi jako příklady běžně dováženého ovoce."
+      ],
+      "visuals": [
+        "Úvodní fotografie: hruška, jablko, švestky, hrozny a vlašské ořechy. Dále fotografie meruňky, višně, rybízu a angreštu."
+      ],
+      "schoolExercises": [
+        "Dvě básničky: malování ovoce a dozrávání švestky. Porovnat ovoce ze stromu a keře; v původním pokusu ovoce rozkrojí dítě za pomoci vyučujícího a zakreslí vnitřek. V appce případné krájení pouze dospělým doma."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "rybíz",
+        "en": "currant"
+      }
+    },
+    {
+      "bookPage": 19,
+      "pdfPage": 4,
+      "id": "zelenina",
+      "title": "Zelenina",
+      "topic": "sklizen",
+      "type": "lesson",
+      "facts": [
+        "Učebnice třídí zeleninu hlavně podle části, kterou jíme: kořenová (mrkev, petržel, celer), cibulová (cibule, česnek), plodová (rajče, paprika, okurka), listová (hlávkový salát, špenát), košťálová (hlávkové zelí, květák, brokolice, kedlubna).",
+        "Košťál je silný stonek; u různých košťálovin jíme různé části. U květáku a brokolice je školním příkladem květenství; u kedlubny ztlustlý stonek a u zelí listy."
+      ],
+      "visuals": [
+        "Fotografie jsou seskupené podle pěti školních kategorií. Košťálová je v učebnici samostatná skupina, i když například zelí jíme kvůli listům."
+      ],
+      "schoolExercises": [
+        "Porovnat petržel s mrkví, připomenout vitaminy v ovoci, přiřadit zeleninu k běžně používané části; porovnat listy salátu a zelí po rozkrojení dospělým."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "rajče",
+        "en": "tomato"
+      }
+    },
+    {
+      "bookPage": 20,
+      "pdfPage": 5,
+      "id": "ptaci",
+      "title": "Stálí a stěhovaví ptáci",
+      "topic": "zvirata",
+      "type": "lesson",
+      "facts": [
+        "Ptáci mají peří a zobák, dvě nohy a dvě křídla; mláďata se líhnou z vajec.",
+        "V učebnicovém třídění u nás přezimují např. vrabec, sýkora, kos a straka. V zimě ptáci mohou hledat semena či jiné dostupné zdroje a některé lze pozorovat u krmítek.",
+        "Stěhovaví ptáci odletí do oblastí s dostupnější potravou. Učebnicové příklady: čáp, vlaštovka, jiřička a špaček. Vlaštovka a jiřička loví hmyz, čáp se živí mimo jiné žábami. Školní třídění není tvrzení o každém jedinci."
+      ],
+      "visuals": [
+        "Schéma stavby těla: hlava, zobák, krk, trup, křídlo, ocas a končetiny. Osm fotopříkladů podle skupin."
+      ],
+      "schoolExercises": [
+        "Pojmenovat dříve pozorované ptáky a roční období, vysvětlit tah a zahrát si pohybové třídění zůstává/odlétá."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "čáp",
+        "en": "stork"
+      }
+    },
+    {
+      "bookPage": 21,
+      "pdfPage": 6,
+      "id": "les-obraz",
+      "title": "V lese: obrázková poznávačka",
+      "topic": "les",
+      "type": "scene",
+      "facts": [
+        "Obrázek propojuje stromy, keře, byliny, houby, savce, ptáky i mravence v jednom prostředí."
+      ],
+      "visuals": [
+        "Popisky ptáků: straka, jestřáb a sojka. Savci: srnec obecný, prase divoké a veverka obecná.",
+        "Dub, buk, smrk, žaludy, bukvice, kapraď, přeslička, bez černý, ostružiník; hřib dubový a muchomůrka červená; mraveniště. Pařezy jsou viditelné i bez zvláštního popisku."
+      ],
+      "schoolExercises": [
+        "Pro obrázkovou procházku vytvořit vlastní hledání podle skupin, nikoli očekávání, že živočichy na vycházce skutečně potkáme."
+      ],
+      "editorNotes": [],
+      "english": null
+    },
+    {
+      "bookPage": 22,
+      "pdfPage": 7,
+      "id": "listnate",
+      "title": "Listnaté stromy v lese",
+      "topic": "stromy",
+      "type": "lesson",
+      "facts": [
+        "V listnatém lese převažují listnaté stromy. U zde probíraných druhů listy na podzim mění barvu, zasychají a opadají; v zimě jsou větve holé.",
+        "Dub: mohutná koruna, žaludy jako potrava např. prasete divokého; tvrdé dřevo na nábytek, trámy a sudy.",
+        "Buk: šedý kmen a bukvice; dřevo např. na nábytek či parkety.",
+        "Javor: často velké vykrojené listy s podzimním zbarvením, plody nažky; javorové dřevo se používá např. na housle.",
+        "Bříza: nápadná bílým kmenem, rychle roste a má nažky. Pod břízami může růst kozák březový.",
+        "Nažka je suchý plod se semenem uvnitř. Uvedené školní příklady jsou javor a bříza."
+      ],
+      "visuals": [
+        "Čtyři panely s celým stromem a detaily listů a plodů."
+      ],
+      "schoolExercises": [
+        "Báseň pracuje s odolností a dlouhověkostí dubu. Přiřadit listy a plody ke stromům, porovnat je a všimnout si březové kůry; případná výstavka z již spadlých listů."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "dub",
+        "en": "oak"
+      }
+    },
+    {
+      "bookPage": 23,
+      "pdfPage": 8,
+      "id": "jehlicnate",
+      "title": "Jehličnaté stromy v lese",
+      "topic": "stromy",
+      "type": "lesson",
+      "facts": [
+        "Jehlice jsou listy jehličnatých stromů. Většina probíraných jehličnanů je zelená celý rok a jehlice obměňuje postupně. Modřín na podzim jehlice shodí naráz.",
+        "V jehličnatém lese převažují jehličnaté stromy.",
+        "Smrk: krátké pichlavé jehlice, podlouhlé šišky visí dolů. Učebnice ho představuje jako velmi běžný jehličnan našich lesů.",
+        "Jedle: ploché jehlice, šišky na větvích stojí vzhůru. Bývá méně běžná než smrk.",
+        "Modřín: krátké jehlice, drobné šišky, na podzim opadává. Roste i v horách a vysazuje se i v parcích.",
+        "Borovice: dlouhé jehlice a obvykle zaoblenější šišky než u smrku. Může růst na suchých místech nebo skalách; odolné dřevo mělo mj. využití při výrobě lodí."
+      ],
+      "visuals": [
+        "Srovnávací kresba větvičky a šišky smrku a jedle; fotografie smrku, jedle, modřínu a borovice."
+      ],
+      "schoolExercises": [
+        "Odvodit z kontrastu v básni, jak vypadají větvičky; poznávat jehlice a šišky a porovnat listnaté a jehličnaté stromy v zimě."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "smrk",
+        "en": "spruce"
+      }
+    },
+    {
+      "bookPage": 24,
+      "pdfPage": 9,
+      "id": "smiseny",
+      "title": "Smíšený les",
+      "topic": "stromy",
+      "type": "lesson",
+      "facts": [
+        "Ve smíšeném lese rostou listnaté i jehličnaté stromy. Příklad z učebnice: buky a jedle.",
+        "Semenáček je mladá rostlina vyrostlá ze semene. V lesní školce se pěstují mladé stromky, které lze poté vysadit na vhodné místo.",
+        "Učebnice doporučuje do lesa uzavřené boty, dlouhé kalhoty a repelent kvůli klíšťatům; nezaručuje ochranu a není to zdravotnický návod."
+      ],
+      "visuals": [
+        "Fotografie smíšeného lesa, ilustrace semenáčku a oplocené lesní školky, vyobrazení repelentu a pomůcek na klíšťata."
+      ],
+      "schoolExercises": [
+        "Rozlišit tři typy lesa a určit typ vlastního okolí; představit si výsadbu z různých semen. Báseň o výsadbě podněcuje otázku, jak dlouho les skutečně vzniká."
+      ],
+      "editorNotes": [
+        "Pořadí zastoupení typů lesů v ČR neproměňovat v kvíz; je to vedlejší tvrzení učebnice, které závisí na definici a údajích."
+      ],
+      "english": {
+        "cs": "kalhoty",
+        "en": "trousers"
+      }
+    },
+    {
+      "bookPage": 25,
+      "pdfPage": 10,
+      "id": "kere",
+      "title": "Keře",
+      "topic": "rostliny",
+      "type": "lesson",
+      "facts": [
+        "Keře často rostou na okraji lesa. Na rozdíl od běžného stromu často vyrůstají v několika stoncích od země.",
+        "Líska: lískové ořechy, potrava např. pro veverky. Růže šípková: ostnitý keř, plody šípky.",
+        "Bez černý má tmavé plody zvané bezinky. Ptačí zob má také tmavé plody, které jsou pro člověka jedovaté; někteří ptáci se jimi živí. Samotná barva plodu neurčuje druh ani bezpečnost."
+      ],
+      "visuals": [
+        "Čtyři foto­panely: líska, růže šípková, bez černý a ptačí zob, u něj značka jedovatosti. Úvodní vizuální kontrast stromu a keře."
+      ],
+      "schoolExercises": [
+        "Báseň o šípcích a čaji; rozdíl stromu a keře, názvy plodů, pohádková připomínka oříšků. Pro appku pouze pozorování, bez sběru, ochutnávání a návodů na zpracování."
+      ],
+      "editorNotes": [
+        "Neuvádět zdravotní účinky bezu nebo posuzování poživatelnosti podle fotky či znaků."
+      ],
+      "english": {
+        "cs": "keř",
+        "en": "bush"
+      }
+    },
+    {
+      "bookPage": 26,
+      "pdfPage": 11,
+      "id": "houby-casti",
+      "title": "Houby: plodnice a podhoubí",
+      "topic": "houby",
+      "type": "lesson",
+      "facts": [
+        "Houby se v lese mohou objevit v mechu, listí, u stromů nebo na dřevě. U běžné kloboukaté houby se viditelná část nazývá plodnice. Podhoubí tvoří skrytá síť, která může růst v půdě nebo v jiném podkladu.",
+        "V učebnicové skupině jedlých hub jsou například hřib smrkový, hřib hnědý a hřib dubový. Názvy jsou pro školní třídění, ne vodítko ke sběru."
+      ],
+      "visuals": [
+        "Schéma plodnice a podhoubí, fotografie tří příkladů jedlých hřibů."
+      ],
+      "schoolExercises": [
+        "Příběh o záměně hřibu žlučníku za jiný hřib; pojmenovat viditelnou a skrytou část a popsat místa, kde houby rostou."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "houba",
+        "en": "mushroom"
+      }
+    },
+    {
+      "bookPage": 27,
+      "pdfPage": 12,
+      "id": "houby-skupiny",
+      "title": "Houby: nejedlé a jedovaté",
+      "topic": "houby",
+      "type": "lesson",
+      "facts": [
+        "Učebnice odlišuje jedlé, nejedlé a jedovaté houby. Hřib žlučník (hořčák) uvádí jako nejedlý; muchomůrku zelenou i červenou jako jedovaté."
+      ],
+      "visuals": [
+        "Fotografie hřibu žlučníku a obou muchomůrek. Schéma na příkladu muchomůrky červené pojmenovává lupeny, prsten a pochvu. Jde jen o názvy částí, ne o bezpečný identifikační klíč."
+      ],
+      "schoolExercises": [
+        "Popsat riziko záměny a zásadu neznámé houby nesbírat, neochutnávat a neničit. Učebnice mluví též o dospělém doprovodu a košíku; appka sběr nevede."
+      ],
+      "editorNotes": [
+        "Nevytvářet test jedlosti konkrétního nálezu, návod podle barev nebo počtu znaků ani výzvu obracet či vytrhávat houby."
+      ],
+      "english": {
+        "cs": "jed",
+        "en": "poison"
+      }
+    },
+    {
+      "bookPage": 28,
+      "pdfPage": 13,
+      "id": "savci-telo",
+      "title": "Savci v lese: stavba těla",
+      "topic": "zvirata",
+      "type": "lesson",
+      "facts": [
+        "Mláďata savců pijí mateřské mléko; většina savců rodí živá mláďata. U lišky a většiny probíraných savců tělo pokrývá srst."
+      ],
+      "visuals": [
+        "Stavba lišky: hlava s ušima a čenichem, krk, trup, přední a zadní končetiny a ocas. Fotografie selat sajících mléko."
+      ],
+      "schoolExercises": [
+        "Příběh o lišce a ježkovi ukrytém v ostnaté kouli. Porovnat lišku a ptáka (např. srst a peří, čenich a zobák, křídla a přední nohy); uhodnout savce podle typických znaků."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "ježek",
+        "en": "hedgehog"
+      }
+    },
+    {
+      "bookPage": 29,
+      "pdfPage": 14,
+      "id": "savci-druhy",
+      "title": "Savci v lese: čtyři příklady",
+      "topic": "zvirata",
+      "type": "lesson",
+      "facts": [
+        "Liška obecná: nora, mláďata liščata; potrava např. myši, ptáci, žáby a lesní plody.",
+        "Srnec obecný: les, pole či louka. Samec srnec s parůžky, samice srna, mládě srnče. V jídelníčku např. tráva, listí, kůra, lesní plody či houby.",
+        "Prase divoké: štětiny, samec kanec se zahnutými kly, samice bachyně, mládě sele. Jí např. rostlinné kořínky, žaludy, bukvice i drobné živočichy.",
+        "Veverka obecná: žije v lese i parku, staví si hnízdo na stromě a přeskakuje mezi větvemi. Srst může být rezavá nebo hnědá; dlouhý ocas pomáhá s rovnováhou. Jí např. semena šišek, pupeny, ořechy, houby či ptačí vejce."
+      ],
+      "visuals": [
+        "Fotografie zvířat a kresby potravy nebo stop; stopy jsou námět k porovnávání, ne spolehlivá samostatná určovací pomůcka."
+      ],
+      "schoolExercises": [
+        "Přiřadit názvy mláďat, najít příklad štětin a vysvětlit využití ocasu veverky."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "veverka",
+        "en": "squirrel"
+      }
+    },
+    {
+      "bookPage": 30,
+      "pdfPage": 15,
+      "id": "vyznam-lesa",
+      "title": "Význam lesa",
+      "topic": "les",
+      "type": "lesson",
+      "facts": [
+        "Les je domovem mnoha živočichů a rostlin, je místem odpočinku a poskytuje dřevo (papír, nábytek, dveře a hračky).",
+        "Zelené rostliny při fotosyntéze uvolňují kyslík. Les pomáhá zadržovat vodu z deště či tajícího sněhu; při jednoduchém výkladu zmínit půdu a mech.",
+        "Letokruhy na řezu dřevem jsou záznamem růstu stromu; jejich spočítání může pomoci odhadnout jeho věk v místě řezu."
+      ],
+      "visuals": [
+        "Lesní fotografie s pěti funkcemi lesa, pohádkový obrázek a kresba pařezu s letokruhy."
+      ],
+      "schoolExercises": [
+        "Popsat rozdíl pohádkového a skutečného lesa, vyjmenovat jeho přínosy, najít dřevěné výrobky kolem sebe, nastínit či nakreslit les."
+      ],
+      "editorNotes": [
+        "Učebnice navrhuje rozpoznat sever podle rozestupu letokruhů; do appky tuto radu nepřebírat. Nikdy ji nepoužívat pro orientaci."
+      ],
+      "english": {
+        "cs": "dřevo",
+        "en": "wood"
+      }
+    },
+    {
+      "bookPage": 31,
+      "pdfPage": 16,
+      "id": "priprava-zima",
+      "title": "Příprava živočichů na zimu: obrázek",
+      "topic": "zima",
+      "type": "scene",
+      "facts": [
+        "Obrázek spojuje hledání potravy, ukládání zásob a zimní úkryty; navazuje strana 32."
+      ],
+      "visuals": [
+        "Popisky: veverka obecná, zásoby veverky na zimu, srnec obecný, sýkora koňadra, zimní úkryt ježka, zimní úkryt hada, růže šípková, zajíc polní."
+      ],
+      "schoolExercises": [
+        "Vyprávět podle obrázku, kdo hledá potravu, kdo ukrývá zásoby a kde může zvíře nerušeně přečkat zimu. Na skutečné procházce úkryty neprohledávat."
+      ],
+      "editorNotes": [
+        "Stránka je ve skenu vzhůru nohama."
+      ],
+      "english": null
+    },
+    {
+      "bookPage": 32,
+      "pdfPage": 17,
+      "id": "zivocichove-zima",
+      "title": "Živočichové v zimě",
+      "topic": "zima",
+      "type": "lesson",
+      "facts": [
+        "Zimní slunovrat v Česku bývá kolem 21. prosince. Je to nejkratší den a nejdelší noc roku; datum se může měnit.",
+        "V zimě bývá zima a mráz, může sněžit a voda může zamrzat. Běžné opadavé stromy a keře jsou bez listí.",
+        "Příklady zvířat, která si hledají zimní úkryt: hadi, ještěrky, ježci, netopýři. Ježek a netopýr jsou školní příklady zimního spánku. U obrázku učebnice ukazuje netopýry zavěšené hlavou dolů.",
+        "Srnec, zajíc a liška mohou zůstat venku aktivní. Stálí ptáci hledají např. zbylá semena nebo bobule. Krmelec pro lesní zvěř není totéž co ptačí krmítko.",
+        "Učebnice zmiňuje, že myslivci dávají do krmelců seno, žaludy a kaštany. Uvádět pouze jako námět z učebnice, nikoli jako pokyn k samostatnému krmení."
+      ],
+      "visuals": [
+        "Zimní příroda, netopýři, ptačí krmítko se sýkorou a zasněžený krmelec."
+      ],
+      "schoolExercises": [
+        "Báseň o ježkovi přečkávajícím zimu; popsat zimní změny, přiřadit příklady k zimnímu spánku či aktivitě a porovnat krmítko a krmelec."
+      ],
+      "editorNotes": [],
+      "english": {
+        "cs": "sníh",
+        "en": "snow"
+      }
+    }
+  ]
+}

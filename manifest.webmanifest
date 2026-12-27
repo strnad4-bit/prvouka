@@ -1,0 +1,16 @@
+{
+  "name": "Lesní prvouka",
+  "short_name": "Prvouka",
+  "description": "Procvičování prvouky pro 2. třídu doma i na procházce v lese.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f7f9",
+  "theme_color": "#10241a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "language": "cs",
+  "note": "Lekce = strany učebnice vlastními slovy. **tučně** = pojem k zapamatování. art = klíč vlastní kresby v src/app.html.",
+  "lessons": [
+    {
+      "id": "podzim", "title": "Podzim", "pages": [16, 17],
+      "cards": [
+        { "text": "Podzim začíná kolem **23. září**. Den a noc jsou tehdy stejně dlouhé. Říkáme tomu **podzimní rovnodennost**." },
+        { "text": "Na podzim se **ochlazuje**, často **prší** a fouká **studený vítr**." },
+        { "text": "V sadu se češou **jablka, hrušky a švestky**. Sklízejí se i **ořechy**." },
+        { "text": "Ze záhonu se sklízejí **brambory, mrkev, celer a cibule**." },
+        { "text": "Listy na stromech **žloutnou a červenají**. Potom **opadají**. Takovým stromům říkáme **opadavé**.", "art": "javor" },
+        { "text": "**Jírovec** má list jako ruku s roztaženými prsty. Rostou na něm **kaštany**.", "art": "jirovec" },
+        { "text": "**Lípa** má list jako srdíčko.", "art": "lipa" }
+      ],
+      "games": ["sad-zahon"]
+    },
+    {
+      "id": "ovoce", "title": "Ovoce", "pages": [18],
+      "cards": [
+        { "text": "Ovoce roste většinou na **stromech** nebo na **keřích**." },
+        { "text": "Na stromě roste **jablko, hruška, švestka, meruňka i višeň**." },
+        { "text": "Na keři roste **rybíz a angrešt**." },
+        { "text": "Ovoce je zdravé. Má v sobě hodně **vitaminů**. Nejzdravější je **syrové**." },
+        { "text": "Z ovoce umíme udělat **kompot, sirup, mošt a marmeládu**. Dá se také **sušit**." },
+        { "text": "Jablko má uvnitř **jadérka**. Švestka má **pecku**." },
+        { "text": "Banány, pomeranče, mandarinky a kiwi se k nám dovážejí z teplejších zemí. Je to **exotické ovoce**." }
+      ],
+      "games": ["strom-ker", "nase-exoticke"]
+    },
+    {
+      "id": "zelenina", "title": "Zelenina", "pages": [19],
+      "cards": [
+        { "text": "Zeleninu pěstujeme na **zahradě**. Dělíme ji podle toho, **kterou část z ní jíme**." },
+        { "text": "**Kořenová** zelenina: jíme kořen. Patří sem **mrkev, petržel a celer**." },
+        { "text": "**Cibulová** zelenina: patří sem **cibule a česnek**." },
+        { "text": "**Plodová** zelenina: jíme plod. Patří sem **rajče, paprika a okurka**." },
+        { "text": "**Listová** zelenina: jíme listy. Patří sem **hlávkový salát a špenát**." },
+        { "text": "**Košťálová** zelenina má tlustý stonek, kterému se říká **košťál**. Patří sem **zelí, květák, brokolice a kedlubna**." }
+      ],
+      "games": ["zelenina-skupiny"]
+    },
+    {
+      "id": "ptaci", "title": "Stálí a stěhovaví ptáci", "pages": [20],
+      "cards": [
+        { "text": "Tělo ptáků pokrývá **peří**. Na hlavě mají **zobák**." },
+        { "text": "Ptáci mají **dvě nohy** a **dvě křídla**. Mláďata se **líhnou z vajec**." },
+        { "text": "**Stálí ptáci** u nás zůstávají i v zimě. Je to **vrabec, sýkora, kos a straka**." },
+        { "text": "Stálí ptáci jedí hlavně **semena**. V zimě je uvidíš **u krmítka**." },
+        { "text": "**Stěhovaví ptáci** odlétají na zimu na jih. Je to **čáp, vlaštovka, jiřička a špaček**." },
+        { "text": "Proč odlétají? Vlaštovka a jiřička jedí **hmyz**, čáp loví **žáby**. V zimě by tu měli **hlad**." }
+      ],
+      "games": ["ptaci-trideni", "telo-ptaka"]
+    },
+    {
+      "id": "listnate", "title": "Listnaté stromy", "pages": [22],
+      "cards": [
+        { "text": "Listnatým stromům na podzim listy změní barvu, uschnou a **opadají**. V zimě mají **holé větve**." },
+        { "text": "**Dub** má mohutnou korunu. Jeho plody jsou **žaludy**. Má velmi **tvrdé dřevo**.", "art": "dub" },
+        { "text": "**Buk** má **šedý kmen**. Jeho plody jsou **bukvice**.", "art": "buk" },
+        { "text": "**Javor** má velké vykrojené listy. Jeho plody jsou **nažky**. Z jeho dřeva se dělají **housle**.", "art": "javor" },
+        { "text": "**Bříza** má **bílý kmen** a rychle roste. Její plody jsou také **nažky**.", "art": "briza" },
+        { "text": "**Nažka** je suchý plod se semínkem uvnitř." },
+        { "text": "Les, kde rostou hlavně listnaté stromy, je **listnatý les**." }
+      ],
+      "games": ["strom-plod"]
+    },
+    {
+      "id": "jehlicnate", "title": "Jehličnaté stromy", "pages": [23],
+      "cards": [
+        { "text": "Listy jehličnatých stromů se jmenují **jehlice**." },
+        { "text": "Jehlice opadávají **postupně** a hned dorůstají nové. Proto je většina jehličnanů **zelená celý rok**." },
+        { "text": "**Smrk** má krátké pichlavé jehlice. Dlouhé šišky visí **dolů**.", "art": "smrk" },
+        { "text": "**Jedle** má ploché jehlice. Šišky stojí na větvi **vzhůru**, jako svíčky.", "art": "jedle" },
+        { "text": "**Modřín** má krátké jehlice a **malé šišky**. Na podzim mu jehlice **opadají všechny najednou**.", "art": "modrin" },
+        { "text": "**Borovice** má **dlouhé jehlice** a **kulaté šišky**. Roste i na suchých místech a na skalách.", "art": "borovice" },
+        { "text": "Les, kde rostou hlavně jehličnaté stromy, je **jehličnatý les**." }
+      ],
+      "games": ["listnaty-jehlicnaty"]
+    },
+    {
+      "id": "smiseny", "title": "Smíšený les", "pages": [24],
+      "cards": [
+        { "text": "Ve **smíšeném lese** rostou stromy **listnaté i jehličnaté**. Třeba buky a jedle." },
+        { "text": "**Semenáček** je malý stromek, který vyrostl ze semínka." },
+        { "text": "V **lesní školce** se pěstují malé stromky. Až povyrostou, přesadí se do lesa." },
+        { "text": "Do lesa si vezmi **uzavřené boty** a **dlouhé kalhoty**. Chrání před trny a větvičkami." },
+        { "text": "Kalhoty částečně chrání i před **klíšťaty**. Ještě víc pomůže sprej, kterému se říká **repelent**." }
+      ],
+      "games": ["co-vyroste"]
+    },
+    {
+      "id": "kere", "title": "Keře", "pages": [25],
+      "cards": [
+        { "text": "**Strom** má jeden kmen. **Keř** mívá víc stonků, které rostou rovnou od země." },
+        { "text": "Hodně keřů roste **na okraji lesa**. Na podzim na nich dozrávají **plody**." },
+        { "text": "**Líska** je vysoký keř. Rostou na ní **lískové ořechy**. Mají je rády veverky." },
+        { "text": "**Růže šípková** má trny. Její plody jsou **šípky**. Mají hodně vitaminů a vaří se z nich čaj." },
+        { "text": "**Bez černý** má černé plody. Říká se jim **bezinky**." },
+        { "text": "**Ptačí zob** má také černé plody. Pro lidi jsou **jedovaté**. Ptákům neškodí." },
+        { "text": "Neznámé plody **nikdy netrháme a neochutnáváme**." }
+      ],
+      "games": ["ker-plod"]
+    },
+    {
+      "id": "houby", "title": "Houby", "pages": [26, 27],
+      "cards": [
+        { "text": "Část houby, kterou vidíš nad zemí, je **plodnice**." },
+        { "text": "Pod zemí je schované **podhoubí**. Z něj mohou vyrůst další houby." },
+        { "text": "Houby rostou pod stromy, v listí, v mechu nebo u spadaného dřeva." },
+        { "text": "Houby dělíme na **jedlé, nejedlé a jedovaté**." },
+        { "text": "**Jedlé** jsou třeba hřib smrkový, hřib hnědý a hřib dubový." },
+        { "text": "**Nejedlý** je hřib žlučník. Je **hořký** a snadno se splete s jiným hřibem." },
+        { "text": "**Jedovaté** jsou muchomůrka zelená a muchomůrka červená. Jsou velmi **nebezpečné**." },
+        { "text": "Houbu, kterou neznáme, **necháme být**. Nesbíráme ji, neochutnáváme ani neničíme." }
+      ],
+      "games": ["casti-houby", "houby-trideni"]
+    },
+    {
+      "id": "savci", "title": "Savci v lese", "pages": [28, 29],
+      "cards": [
+        { "text": "**Savci** mají jméno podle toho, že jejich mláďata **sají mateřské mléko**." },
+        { "text": "Většina savců **rodí živá mláďata**. Tělo jim pokrývá **srst**." },
+        { "text": "**Liška** bydlí v **noře**. Její mláďata jsou **liščata**. Loví myši, ptáky a žáby." },
+        { "text": "**Srnec** má **parůžky**. Samice je **srna** a parůžky nemá. Mládě je **srnče**." },
+        { "text": "**Prase divoké** má **štětiny**. Samec je **kanec**, samice **bachyně** a mládě **sele**. Jí i žaludy a bukvice." },
+        { "text": "**Veverka** si staví hnízdo na stromě. Když skáče, pomáhá jí **ocas** držet rovnováhu." }
+      ],
+      "games": ["telo-lisky", "kdo-je-kdo"]
+    },
+    {
+      "id": "les", "title": "Význam lesa", "pages": [30, 21],
+      "cards": [
+        { "text": "Les je **domov** mnoha rostlin a zvířat." },
+        { "text": "Stromy dávají do vzduchu **kyslík**. Potřebujeme ho k **dýchání**." },
+        { "text": "Les **zadržuje vodu** z deště a z tajícího sněhu. Pomáhá při tom i **mech**." },
+        { "text": "Les nám dává **dřevo**. Vyrábí se z něj papír, nábytek, dveře a hračky." },
+        { "text": "V lese **odpočíváme**. Je tam ticho a klid. Lesy musíme **chránit**." },
+        { "text": "Kruhy na pařezu se jmenují **letokruhy**. Když je spočítáš, zjistíš, **kolik měl strom let**." }
+      ],
+      "games": ["ze-dreva"]
+    },
+    {
+      "id": "zima", "title": "Živočichové v zimě", "pages": [31, 32],
+      "cards": [
+        { "text": "Zima začíná kolem **21. prosince**. Je to **zimní slunovrat**: nejkratší den a nejdelší noc v roce." },
+        { "text": "V zimě příroda **odpočívá**. Mrzne, voda zamrzá a stromy nemají listí." },
+        { "text": "**Ježek, netopýr, had a ještěrka** si na zimu najdou **úkryt**." },
+        { "text": "Ježek a netopýr v úkrytu spí **zimním spánkem**. Netopýr přitom visí hlavou dolů." },
+        { "text": "**Srnec, zajíc a liška** se pohybují venku celou zimu. Potravu hledají těžko." },
+        { "text": "**Veverka** si na zimu schovává **zásoby**." },
+        { "text": "Do **krmelce** dávají myslivci zvěři seno, žaludy a kaštany. **Krmítko** je pro ptáky." }
+      ],
+      "games": ["zima-trideni"]
+    }
+  ],
+  "games": {
+    "sad-zahon": { "type": "sort", "title": "Ze stromu, nebo ze záhonu?", "prompt": "Kde to na podzim sklízíme?",
+      "bins": [ { "id": "strom", "text": "Na stromě" }, { "id": "zahon", "text": "Na záhonu" } ],
+      "items": [["jablko","strom"],["hruška","strom"],["švestka","strom"],["ořech","strom"],["brambory","zahon"],["mrkev","zahon"],["celer","zahon"],["cibule","zahon"]] },
+    "strom-ker": { "type": "sort", "title": "Strom, nebo keř?", "prompt": "Kde to ovoce roste?",
+      "bins": [ { "id": "strom", "text": "Na stromě" }, { "id": "ker", "text": "Na keři" } ],
+      "items": [["jablko","strom"],["hruška","strom"],["švestka","strom"],["meruňka","strom"],["višeň","strom"],["rybíz","ker"],["angrešt","ker"]] },
+    "nase-exoticke": { "type": "sort", "title": "Naše, nebo z dálky?", "prompt": "Pěstujeme ho u nás, nebo se dováží?",
+      "bins": [ { "id": "nase", "text": "Pěstujeme u nás" }, { "id": "exot", "text": "Exotické, dováží se" } ],
+      "items": [["jablko","nase"],["švestka","nase"],["rybíz","nase"],["višeň","nase"],["banán","exot"],["pomeranč","exot"],["mandarinka","exot"],["kiwi","exot"]] },
+    "zelenina-skupiny": { "type": "sort", "title": "Pět skupin zeleniny", "prompt": "Do které skupiny patří?",
+      "bins": [ { "id": "koren", "text": "Kořenová" }, { "id": "cibul", "text": "Cibulová" }, { "id": "plod", "text": "Plodová" }, { "id": "list", "text": "Listová" }, { "id": "kostal", "text": "Košťálová" } ],
+      "items": [["mrkev","koren"],["petržel","koren"],["celer","koren"],["cibule","cibul"],["česnek","cibul"],["rajče","plod"],["paprika","plod"],["okurka","plod"],["hlávkový salát","list"],["špenát","list"],["zelí","kostal"],["květák","kostal"],["brokolice","kostal"],["kedlubna","kostal"]] },
+    "ptaci-trideni": { "type": "sort", "title": "Zůstane, nebo odletí?", "prompt": "Co udělá na zimu?",
+      "bins": [ { "id": "stali", "text": "Zůstane u nás" }, { "id": "steh", "text": "Odletí na jih" } ],
+      "items": [["vrabec","stali"],["sýkora","stali"],["kos","stali"],["straka","stali"],["čáp","steh"],["vlaštovka","steh"],["jiřička","steh"],["špaček","steh"]] },
+    "listnaty-jehlicnaty": { "type": "sort", "title": "Listy, nebo jehlice?", "prompt": "Jaký je to strom?",
+      "bins": [ { "id": "list", "text": "Listnatý" }, { "id": "jehl", "text": "Jehličnatý" } ],
+      "items": [["dub","list"],["buk","list"],["javor","list"],["bříza","list"],["lípa","list"],["smrk","jehl"],["jedle","jehl"],["modřín","jehl"],["borovice","jehl"]] },
+    "houby-trideni": { "type": "sort", "title": "Tři skupiny hub", "prompt": "Do které skupiny patří podle učebnice?",
+      "note": "Třídíme jen názvy z učebnice. V lese houby necháváme být, rozhoduje dospělý, který je zná.",
+      "bins": [ { "id": "jedla", "text": "Jedlá" }, { "id": "nejedla", "text": "Nejedlá" }, { "id": "jed", "text": "Jedovatá" } ],
+      "items": [["hřib smrkový","jedla"],["hřib hnědý","jedla"],["hřib dubový","jedla"],["hřib žlučník","nejedla"],["muchomůrka zelená","jed"],["muchomůrka červená","jed"]] },
+    "kdo-je-kdo": { "type": "sort", "title": "Máma, táta, mládě", "prompt": "Kdo je to?",
+      "bins": [ { "id": "samec", "text": "Samec" }, { "id": "samice", "text": "Samice" }, { "id": "mlade", "text": "Mládě" } ],
+      "items": [["srnec","samec"],["srna","samice"],["srnče","mlade"],["kanec","samec"],["bachyně","samice"],["sele","mlade"],["lišče","mlade"]] },
+    "ze-dreva": { "type": "sort", "title": "Je to ze dřeva?", "prompt": "Vyrábí se to ze dřeva?",
+      "bins": [ { "id": "ano", "text": "Ze dřeva" }, { "id": "ne", "text": "Z něčeho jiného" } ],
+      "items": [["papír","ano"],["dveře do pokoje","ano"],["housle","ano"],["parkety","ano"],["sklenice","ne"],["hliníkový hrnec","ne"],["cihla","ne"]] },
+    "zima-trideni": { "type": "sort", "title": "V úkrytu, nebo venku?", "prompt": "Jak tráví zimu?",
+      "bins": [ { "id": "ukryt", "text": "Schová se v úkrytu" }, { "id": "venku", "text": "Pohybuje se venku" } ],
+      "items": [["ježek","ukryt"],["netopýr","ukryt"],["had","ukryt"],["ještěrka","ukryt"],["srnec","venku"],["zajíc","venku"],["liška","venku"],["sýkora","venku"]] },
+    "strom-plod": { "type": "pairs", "title": "Strom a jeho plod", "prompt": "Najdi dvojice. Ťukni na strom a potom na jeho plod.",
+      "pairs": [["dub","žalud"],["buk","bukvice"],["javor","nažka s křidélkem"],["jírovec","kaštan"]] },
+    "co-vyroste": { "type": "pairs", "title": "Co z toho vyroste?", "prompt": "Najdi dvojice. Ťukni na semínko a potom na strom, který z něj vyroste.",
+      "pairs": [["žalud","dub"],["bukvice","buk"],["dlouhá šiška, visí dolů","smrk"],["dlouhá šiška, stojí vzhůru","jedle"],["malá šiška","modřín"]] },
+    "ker-plod": { "type": "pairs", "title": "Keř a jeho plody", "prompt": "Najdi dvojice. Ťukni na keř a potom na jeho plody.",
+      "pairs": [["líska","lískové ořechy"],["růže šípková","šípky"],["bez černý","bezinky"],["ptačí zob","černé jedovaté plody"]] },
+    "telo-ptaka": { "type": "body", "title": "Tělo ptáka", "drawing": "ptak",
+      "parts": [["zobak","zobák"],["hlava","hlavu"],["krk","krk"],["trup","trup"],["kridlo","křídlo"],["ocas","ocas"],["nohy","končetiny (nohy)"]] },
+    "telo-lisky": { "type": "body", "title": "Tělo lišky", "drawing": "liska",
+      "parts": [["cenich","čenich"],["usi","uši"],["hlava","hlavu"],["krk","krk"],["trup","trup"],["predni","přední končetiny"],["zadni","zadní končetiny"],["ocas","ocas"]] },
+    "casti-houby": { "type": "body", "title": "Části muchomůrky", "drawing": "houba",
+      "note": "Kreslená muchomůrka červená na učení názvů. Je jedovatá. Skutečné houby podle obrázku neurčujeme.",
+      "parts": [["klobouk","klobouk"],["lupeny","lupeny"],["prsten","prsten"],["noha","nohu"],["pochva","pochvu"],["podhoubi","podhoubí"]] }
+  },
+  "herbar": [
+    { "id": "briza", "name": "Bříza", "kind": "listnatý strom", "look": "List je malý, špičatý a má zoubky. Kmen je bílý.", "fruit": "nažky", "fact": "Rychle roste. Pod břízami často najdeš houbu, která se jmenuje kozák březový.", "page": 22 },
+    { "id": "smrk", "name": "Smrk", "kind": "jehličnatý strom", "look": "Krátké pichlavé jehlice.", "fruit": "dlouhé šišky, visí dolů", "fact": "Je to náš nejrozšířenější jehličnatý strom.", "page": 23 },
+    { "id": "dub", "name": "Dub", "kind": "listnatý strom", "look": "List má oblé laloky.", "fruit": "žaludy", "fact": "Má velmi tvrdé dřevo na nábytek, trámy a sudy. Žaludy jí třeba prase divoké.", "page": 22 },
+    { "id": "borovice", "name": "Borovice", "kind": "jehličnatý strom", "look": "Dlouhé jehlice.", "fruit": "kulaté šišky", "fact": "Roste i na suchých místech a na skalách. Z jejího odolného dřeva se stavěly lodě.", "page": 23 },
+    { "id": "buk", "name": "Buk", "kind": "listnatý strom", "look": "List je oválný, okraj má skoro hladký. Kmen je šedý.", "fruit": "bukvice", "fact": "Roste v lesích i v parcích. Z jeho dřeva je nábytek a parkety.", "page": 22 },
+    { "id": "jedle", "name": "Jedle", "kind": "jehličnatý strom", "look": "Ploché jehlice.", "fruit": "dlouhé šišky, stojí vzhůru", "fact": "V našich lesích ji potkáš méně často než ostatní jehličnaté stromy.", "page": 23 },
+    { "id": "javor", "name": "Javor", "kind": "listnatý strom", "look": "List je velký a vykrojený do špiček.", "fruit": "nažky", "fact": "Z javorového dřeva se vyrábějí housle.", "page": 22 },
+    { "id": "modrin", "name": "Modřín", "kind": "jehličnatý strom", "look": "Krátké jehlice.", "fruit": "malé šišky", "fact": "Jehlice mu na podzim opadají všechny najednou. Roste i vysoko v horách.", "page": 23 },
+    { "id": "lipa", "name": "Lípa", "kind": "listnatý strom", "look": "List má tvar srdce.", "fruit": "malé kulaté oříšky", "fact": "Na podzim jí listy zežloutnou a opadají.", "page": 17 },
+    { "id": "jirovec", "name": "Jírovec", "kind": "listnatý strom", "look": "List má víc lístků, jako prsty na ruce.", "fruit": "kaštany v ostnaté slupce", "fact": "Z jeho kaštanů se dají vyrobit zvířátka. Nejíme je.", "page": 17 }
+  ],
+  "hledacka": {
+    "zima": ["strom s holými větvemi", "strom, který je zelený i v zimě", "bílý kmen břízy", "šiška", "pařez", "keř", "stopa ve sněhu nebo v blátě", "pták", "led nebo sníh", "hnízdo ve větvích"],
+    "podzim": ["žlutý list", "červený nebo hnědý list", "žalud nebo bukvice", "šiška", "houba (jen očima)", "keř s plody (jen očima)", "pařez", "mraveniště", "pták", "kapradí"],
+    "jaro": ["malý stromek", "bílý kmen břízy", "pupen nebo mladý lístek", "keř", "mraveniště", "šiška", "pařez", "pták", "mech", "něco vyrobeného ze dřeva"],
+    "leto": ["list s oblými laloky", "strom s jehlicemi", "bílý kmen břízy", "kapradí", "mraveniště", "keř", "mech", "pařez", "pták", "šiška"]
+  }
+}
